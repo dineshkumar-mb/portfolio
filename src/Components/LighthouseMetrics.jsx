@@ -19,7 +19,7 @@ const CircularProgress = ({ value, label, icon: Icon, delay }) => {
   }, [isInView, value, delay]);
 
   const strokeDashoffset = circumference - (progress / 100) * circumference;
-  
+
   // Lighthouse colors: 90-100 is green (#0cce6b), 50-89 is orange (#ffa400), 0-49 is red (#ff4e42)
   const getColor = (score) => {
     if (score >= 90) return "#0cce6b";
@@ -108,7 +108,7 @@ const LighthouseMetrics = () => {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/5 dark:bg-emerald-500/10 rounded-full blur-[150px] -z-10 pointer-events-none" />
 
       <div className="container mx-auto px-6 lg:px-16 relative z-10">
-        
+
         {/* Section Header */}
         <div className="flex flex-col items-center mb-16">
           <motion.p
@@ -147,15 +147,15 @@ const LighthouseMetrics = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          whileHover={{ 
+          whileHover={{
             boxShadow: "0 20px 50px -10px rgba(16, 185, 129, 0.15)",
           }}
         >
           {metrics.map((metric, index) => (
-            <CircularProgress 
-              key={index} 
-              label={metric.label} 
-              value={metric.value} 
+            <CircularProgress
+              key={index}
+              label={metric.label}
+              value={metric.value}
               icon={metric.icon}
               delay={index * 0.15}
             />

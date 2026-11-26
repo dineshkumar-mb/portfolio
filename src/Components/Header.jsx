@@ -101,11 +101,10 @@ const Header = ({ theme, toggleTheme }) => {
                 <a
                   href={item === "Blog" ? "/blog" : `/#${item.toLowerCase()}`}
                   onClick={(e) => handleNavClick(e, item)}
-                  className={`text-sm font-semibold transition duration-300 rounded-md px-1.5 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                    item === "Blog" && location.pathname.startsWith("/blog")
-                      ? "text-blue-600 dark:text-blue-400 font-bold"
-                      : "text-slate-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
-                  }`}
+                  className={`text-sm font-semibold transition duration-300 rounded-md px-1.5 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${item === "Blog" && location.pathname.startsWith("/blog")
+                    ? "text-blue-600 dark:text-blue-400 font-bold"
+                    : "text-slate-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+                    }`}
                 >
                   {item}
                 </a>
@@ -165,11 +164,10 @@ const Header = ({ theme, toggleTheme }) => {
             <a
               key={item}
               href={item === "Blog" ? "/blog" : `/#${item.toLowerCase()}`}
-              className={`text-base font-semibold ${
-                item === "Blog" && location.pathname.startsWith("/blog")
-                  ? "text-blue-600 dark:text-blue-400 font-bold"
-                  : "text-slate-800 dark:text-white hover:text-blue-600 dark:hover:text-blue-400"
-              }`}
+              className={`text-base font-semibold ${item === "Blog" && location.pathname.startsWith("/blog")
+                ? "text-blue-600 dark:text-blue-400 font-bold"
+                : "text-slate-800 dark:text-white hover:text-blue-600 dark:hover:text-blue-400"
+                }`}
               onClick={(e) => handleNavClick(e, item, "mobile")}
             >
               {item}
