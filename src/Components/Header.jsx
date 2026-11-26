@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { FaBars, FaTimes, FaSun, FaMoon } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { useLocation, useNavigate } from "react-router-dom";
+import { trackEvent } from "../services/analytics";
 
 const Header = ({ theme, toggleTheme }) => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -21,9 +22,10 @@ const Header = ({ theme, toggleTheme }) => {
     }
   }, [location]);
 
-  const handleNavClick = (e, item) => {
+  const handleNavClick = (e, item, source = "desktop") => {
     e.preventDefault();
     setMenuOpen(false);
+    trackEvent("nav_click", { item, source, from_path: location.pathname });
 
     if (item === "Blog") {
       if (location.pathname === "/blog") {
@@ -115,6 +117,7 @@ const Header = ({ theme, toggleTheme }) => {
           <a
             href="/DineshKumar-FSD-Resume.pdf"
             download="DineshKumar-FSD-Resume.pdf"
+            onClick={() => trackEvent("resume_action", { action: "download", source: "header_desktop" })}
             className="px-4 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white shadow-md shadow-blue-500/20 hover:scale-105 transition-all duration-300 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
           >
             <span>Resume</span>
@@ -167,7 +170,7 @@ const Header = ({ theme, toggleTheme }) => {
                   ? "text-blue-600 dark:text-blue-400 font-bold"
                   : "text-slate-800 dark:text-white hover:text-blue-600 dark:hover:text-blue-400"
               }`}
-              onClick={(e) => handleNavClick(e, item)}
+              onClick={(e) => handleNavClick(e, item, "mobile")}
             >
               {item}
             </a>
@@ -177,6 +180,7 @@ const Header = ({ theme, toggleTheme }) => {
           <a
             href="/DineshKumar-FSD-Resume.pdf"
             download="DineshKumar-FSD-Resume.pdf"
+            onClick={() => trackEvent("resume_action", { action: "download", source: "header_mobile" })}
             className="w-full mt-2 py-3 rounded-xl text-center text-sm font-bold bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-md flex items-center justify-center gap-2"
           >
             <span>Download Resume</span>

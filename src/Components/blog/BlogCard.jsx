@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FaClock, FaCalendarAlt, FaArrowRight, FaCode } from "react-icons/fa";
+import { trackEvent } from "../../services/analytics";
 
 const categoryStyles = {
   "AI Engineering": "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20 shadow-cyan-500/10",
@@ -56,6 +57,7 @@ const BlogCard = ({ post }) => {
         {/* Article Title */}
         <Link
           to={`/blog/${post.slug}`}
+          onClick={() => trackEvent("blog_article_clicked", { slug: post.slug, title: post.title, category: post.category, source: "blog_card_title" })}
           className="block group/title focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none rounded-xl"
         >
           <h3 className="text-lg md:text-xl font-black text-slate-900 dark:text-white mb-3 leading-snug group-hover/title:text-blue-600 dark:group-hover/title:text-blue-400 transition-colors line-clamp-2 min-h-[3.25rem]">
@@ -100,6 +102,7 @@ const BlogCard = ({ post }) => {
 
           <Link
             to={`/blog/${post.slug}`}
+            onClick={() => trackEvent("blog_article_clicked", { slug: post.slug, title: post.title, category: post.category, source: "blog_card_cta" })}
             aria-label={`Read article: ${post.title}`}
             className="inline-flex items-center gap-1.5 text-xs font-black text-blue-600 dark:text-blue-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors group/btn ml-auto focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none rounded px-1"
           >

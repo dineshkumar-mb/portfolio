@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { FaCertificate, FaExternalLinkAlt, FaCheckCircle, FaAward, FaShieldAlt } from "react-icons/fa";
+import { trackEvent } from "../services/analytics";
 
 const Certifications = () => {
   const certifications = [
@@ -150,6 +151,7 @@ const Certifications = () => {
                   href={cert.verifyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent("certification_verify_clicked", { title: cert.title, credential_id: cert.credentialId })}
                   aria-label={`Verify ${cert.title} credential on Skilljar (opens in new tab)`}
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-100 dark:hover:bg-amber-500/20 transition-colors border border-amber-200/60 dark:border-amber-500/30 group/link focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
                 >
@@ -177,6 +179,7 @@ const Certifications = () => {
             href="https://verify.skilljar.com/c/gumbuyac4j6k"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent("certification_verify_clicked", { title: "Sample Certificate Record", credential_id: "gumbuyac4j6k" })}
             aria-label="View sample certificate record for Model Context Protocol on Skilljar (opens in new tab)"
             className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold hover:opacity-90 transition whitespace-nowrap shadow-sm focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
           >

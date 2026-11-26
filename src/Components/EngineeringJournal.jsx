@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaBookOpen, FaArrowRight, FaCode, FaRobot, FaServer, FaCubes } from "react-icons/fa";
 import { blogPosts } from "../data/blogPosts";
+import { trackEvent } from "../services/analytics";
 
 const categoryIcons = {
   "All": <FaBookOpen />,
@@ -77,7 +78,10 @@ const EngineeringJournal = () => {
             <button
               key={cat}
               type="button"
-              onClick={() => setActiveCategory(cat)}
+              onClick={() => {
+                setActiveCategory(cat);
+                trackEvent("blog_filter_changed", { category: cat, source: "home_journal" });
+              }}
               aria-pressed={activeCategory === cat}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all duration-300 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none ${
                 activeCategory === cat
@@ -116,6 +120,7 @@ const EngineeringJournal = () => {
 
                   <Link
                     to={`/blog/${post.slug}`}
+                    onClick={() => trackEvent("blog_article_clicked", { slug: post.slug, title: post.title, category: post.category, source: "home_journal" })}
                     className="focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none rounded-lg inline-block"
                   >
                     <h3 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug mb-2.5">
@@ -147,6 +152,7 @@ const EngineeringJournal = () => {
                     </span>
                     <Link
                       to={`/blog/${post.slug}`}
+                      onClick={() => trackEvent("blog_article_clicked", { slug: post.slug, title: post.title, category: post.category, source: "home_journal_cta" })}
                       aria-label={`Read architectural breakdown: ${post.title}`}
                       className="text-xs font-bold text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none rounded px-1"
                     >
@@ -163,6 +169,7 @@ const EngineeringJournal = () => {
         <div className="flex justify-center">
           <Link
             to="/blog"
+            onClick={() => trackEvent("blog_explore_all_clicked", { source: "home_journal" })}
             className="px-8 py-3.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm shadow-md hover:opacity-90 hover:scale-105 transition-all flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none"
           >
             Explore All Engineering Articles <FaArrowRight aria-hidden="true" className="text-xs" />

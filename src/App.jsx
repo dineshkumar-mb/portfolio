@@ -6,6 +6,8 @@ import Header from "./Components/Header.jsx";
 import Footer from "./Components/Footer.jsx";
 import SplashCursor from "./Components/SplashCursor.jsx";
 import ScrollToTop from "./Components/ScrollToTop.jsx";
+import { useRouteAnalytics, useSectionEngagement } from "./hooks/usePortfolioAnalytics.js";
+import { trackEvent, updateThemeSuperProperty } from "./services/analytics.js";
 
 // Lazy load components for performance optimization
 const SEO = lazy(() => import("./Components/SEO.jsx"));
@@ -25,6 +27,7 @@ const LighthouseMetrics = lazy(() => import("./Components/LighthouseMetrics.jsx"
 const ProjectCaseStudy = lazy(() => import("./Pages/ProjectCaseStudy.jsx"));
 const Blog = lazy(() => import("./Pages/Blog.jsx"));
 const BlogPost = lazy(() => import("./Pages/BlogPost.jsx"));
+const AdminAnalytics = lazy(() => import("./Pages/AdminAnalytics.jsx"));
 
 const Loader = () => (
   <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#030014]">
@@ -32,21 +35,44 @@ const Loader = () => (
   </div>
 );
 
-const MainLanding = () => (
-  <>
-    <Home />
-    <WhyHireMe />
-    <About />
-    <Experience />
-    <EngineeringJournal />
-    <Skills />
-    <Project />
-    <Certifications />
-    <GithubSection />
-    <LighthouseMetrics />
-    <Contact />
-  </>
-);
+const LANDING_SECTIONS = [
+  "home",
+  "what-i-build",
+  "about",
+  "experience",
+  "blog",
+  "skills",
+  "projects",
+  "certifications",
+  "github",
+  "lighthouse",
+  "contact",
+];
+
+const AnalyticsBridge = () => {
+  useRouteAnalytics();
+  return null;
+};
+
+const MainLanding = () => {
+  useSectionEngagement(LANDING_SECTIONS);
+
+  return (
+    <>
+      <Home />
+      <WhyHireMe />
+      <About />
+      <Experience />
+      <EngineeringJournal />
+      <Skills />
+      <Project />
+      <Certifications />
+      <GithubSection />
+      <LighthouseMetrics />
+      <Contact />
+    </>
+  );
+};
 
 const App = () => {
   const [theme, setTheme] = useState(localStorage.getItem("theme") || "dark");
@@ -72,12 +98,18 @@ const App = () => {
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+    setTheme((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      updateThemeSuperProperty(next);
+      trackEvent("theme_toggled", { from: prev, to: next });
+      return next;
+    });
   };
 
   return (
     <HelmetProvider>
       <Router>
+        <AnalyticsBridge />
         <div className="bg-slate-50 dark:bg-[#030014] text-slate-800 dark:text-white bg-grid-pattern relative min-h-screen overflow-x-hidden transition-colors duration-500">
           {!isMobile && (
             <SplashCursor 
@@ -100,6 +132,7 @@ const App = () => {
               <Route path="/projects/:id" element={<ProjectCaseStudy />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<BlogPost />} />
+              <Route path="/admin/analytics" element={<AdminAnalytics />} />
             </Routes>
           </Suspense>
 

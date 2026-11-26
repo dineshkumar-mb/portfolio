@@ -103,7 +103,7 @@ const LighthouseMetrics = () => {
   ];
 
   return (
-    <section className="py-20 bg-transparent text-slate-800 dark:text-white relative overflow-hidden">
+    <section id="lighthouse" className="py-20 bg-transparent text-slate-800 dark:text-white relative overflow-hidden">
       {/* Background Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/5 dark:bg-emerald-500/10 rounded-full blur-[150px] -z-10 pointer-events-none" />
 

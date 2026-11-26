@@ -1,8 +1,13 @@
 import { FaGithub, FaLinkedin, FaEnvelope, FaRss, FaBook } from "react-icons/fa";
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import LiveVisitsBadge from "./LiveVisitsBadge";
+import { trackEvent } from "../services/analytics";
 
 const Footer = () => {
+  const trackFooterLink = (label, destination) => {
+    trackEvent("footer_link_clicked", { label, destination });
+  };
+
   return (
     <footer className="bg-white/80 dark:bg-[#030014]/80 backdrop-blur-sm border-t border-slate-200 dark:border-white/5 py-12 text-slate-800 dark:text-white transition-colors duration-300">
       <div className="container mx-auto px-6 max-w-6xl">
@@ -24,23 +29,23 @@ const Footer = () => {
             </h4>
             <ul className="flex flex-wrap justify-center md:justify-start gap-2 text-xs font-medium text-slate-600 dark:text-gray-300">
               <li>
-                <Link to="/blog" className="hover:text-blue-500 transition focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none rounded">AI Engineering</Link>
+                <Link to="/blog" onClick={() => trackFooterLink("AI Engineering", "/blog")} className="hover:text-blue-500 transition focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none rounded">AI Engineering</Link>
               </li>
               <li>•</li>
               <li>
-                <Link to="/blog" className="hover:text-blue-500 transition focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none rounded">Full Stack</Link>
+                <Link to="/blog" onClick={() => trackFooterLink("Full Stack", "/blog")} className="hover:text-blue-500 transition focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none rounded">Full Stack</Link>
               </li>
               <li>•</li>
               <li>
-                <Link to="/blog" className="hover:text-blue-500 transition focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none rounded">React</Link>
+                <Link to="/blog" onClick={() => trackFooterLink("React", "/blog")} className="hover:text-blue-500 transition focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none rounded">React</Link>
               </li>
               <li>•</li>
               <li>
-                <Link to="/blog" className="hover:text-blue-500 transition focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none rounded">Node.js</Link>
+                <Link to="/blog" onClick={() => trackFooterLink("Node.js", "/blog")} className="hover:text-blue-500 transition focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none rounded">Node.js</Link>
               </li>
               <li>•</li>
               <li>
-                <Link to="/blog" className="hover:text-blue-500 transition focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none rounded">Architecture</Link>
+                <Link to="/blog" onClick={() => trackFooterLink("Architecture", "/blog")} className="hover:text-blue-500 transition focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none rounded">Architecture</Link>
               </li>
             </ul>
           </div>
@@ -52,6 +57,7 @@ const Footer = () => {
                 href="https://github.com/dineshkumar-mb"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackFooterLink("GitHub", "https://github.com/dineshkumar-mb")}
                 className="text-slate-500 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white transition focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none rounded-lg p-1"
                 aria-label="GitHub Profile (opens in new tab)"
               >
@@ -61,6 +67,7 @@ const Footer = () => {
                 href="https://www.linkedin.com/in/dinesh-kumar-mannibrundha13393/"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackFooterLink("LinkedIn", "https://www.linkedin.com/in/dinesh-kumar-mannibrundha13393/")}
                 className="text-slate-500 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white transition focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none rounded-lg p-1"
                 aria-label="LinkedIn Profile (opens in new tab)"
               >
@@ -68,6 +75,7 @@ const Footer = () => {
               </a>
               <a
                 href="mailto:dineshkumarmannibrundha@gmail.com"
+                onClick={() => trackFooterLink("Email", "mailto:dineshkumarmannibrundha@gmail.com")}
                 className="text-slate-500 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white transition focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none rounded-lg p-1"
                 aria-label="Email Dinesh Kumar"
               >
@@ -77,6 +85,7 @@ const Footer = () => {
                 href="/rss.xml"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackFooterLink("RSS", "/rss.xml")}
                 className="text-slate-500 hover:text-orange-500 dark:text-gray-400 dark:hover:text-orange-400 transition focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none rounded-lg p-1"
                 aria-label="RSS Feed (opens in new tab)"
                 title="RSS Feed"
@@ -87,11 +96,12 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Footer Copyright */}
-        <div className="pt-6 border-t border-slate-200/60 dark:border-white/5 text-center">
+        {/* Public Live Visits & Copyright */}
+        <div className="pt-6 border-t border-slate-200/60 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-slate-500 dark:text-gray-400 text-xs">
             © {new Date().getFullYear()} Dinesh Kumar M B. All rights reserved.
           </p>
+          <LiveVisitsBadge variant="footer" />
         </div>
       </div>
     </footer>

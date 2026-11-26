@@ -13,6 +13,7 @@ import {
   FaCheckCircle 
 } from "react-icons/fa";
 import GithubSnakeCalendar from "./GithubSnakeCalendar";
+import { trackEvent } from "../services/analytics";
 
 // Pinned Enterprise / Private projects that aren't public on GitHub API
 const pinnedPrivateRepos = [
@@ -367,7 +368,10 @@ const GithubSection = () => {
                 Synced {lastSyncTime}
               </span>
               <button
-                onClick={() => fetchLiveGithubData(true)}
+                onClick={() => {
+                  trackEvent("github_manual_sync");
+                  fetchLiveGithubData(true);
+                }}
                 disabled={isSyncing}
                 className="px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 text-slate-800 dark:text-white font-medium flex items-center gap-1.5 transition-all active:scale-95 disabled:opacity-50"
                 title="Sync now from GitHub API"
@@ -389,7 +393,10 @@ const GithubSection = () => {
             {/* Filter Tabs */}
             <div className="flex items-center bg-slate-200/80 dark:bg-white/10 rounded-full p-1 border border-slate-300 dark:border-white/10 text-xs">
               <button
-                onClick={() => setFilter("all")}
+                onClick={() => {
+                  setFilter("all");
+                  trackEvent("github_filter_changed", { filter: "all" });
+                }}
                 className={`px-3 py-1 rounded-full font-medium transition-all ${
                   filter === "all"
                     ? "bg-blue-600 text-white shadow-sm"
@@ -399,7 +406,10 @@ const GithubSection = () => {
                 All Featured ({repos.length})
               </button>
               <button
-                onClick={() => setFilter("recent")}
+                onClick={() => {
+                  setFilter("recent");
+                  trackEvent("github_filter_changed", { filter: "recent" });
+                }}
                 className={`px-3 py-1 rounded-full font-medium transition-all flex items-center gap-1 ${
                   filter === "recent"
                     ? "bg-blue-600 text-white shadow-sm"
@@ -409,7 +419,10 @@ const GithubSection = () => {
                 <FaFire className="text-amber-400" size={11} /> Recently Pushed
               </button>
               <button
-                onClick={() => setFilter("enterprise")}
+                onClick={() => {
+                  setFilter("enterprise");
+                  trackEvent("github_filter_changed", { filter: "enterprise" });
+                }}
                 className={`px-3 py-1 rounded-full font-medium transition-all flex items-center gap-1 ${
                   filter === "enterprise"
                     ? "bg-blue-600 text-white shadow-sm"
@@ -482,6 +495,7 @@ const GithubSection = () => {
                         href={repo.link}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => trackEvent("github_repo_clicked", { repo: repo.repo, is_private: true })}
                         className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1.5"
                       >
                         Live Demo <FaExternalLinkAlt className="text-[10px]" />
@@ -491,6 +505,7 @@ const GithubSection = () => {
                         href={repo.link}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => trackEvent("github_repo_clicked", { repo: repo.repo, is_private: false })}
                         className="text-xs font-bold text-slate-800 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-1.5"
                       >
                         <FaGithub /> View Code ↗
@@ -569,6 +584,7 @@ const GithubSection = () => {
             href={`https://github.com/${githubUsername}`} 
             target="_blank" 
             rel="noopener noreferrer"
+            onClick={() => trackEvent("github_profile_clicked", { source: "github_section" })}
             className="px-8 py-3.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm shadow-lg hover:opacity-90 transition-all flex items-center gap-2 transform hover:-translate-y-0.5"
           >
             <FaGithub size={18} /> Visit @{githubUsername} on GitHub

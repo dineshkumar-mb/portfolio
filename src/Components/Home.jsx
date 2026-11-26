@@ -19,6 +19,8 @@ import {
   SiExpress,
   SiVite
 } from "react-icons/si";
+import LiveVisitsBadge from "./LiveVisitsBadge";
+import { trackEvent } from "../services/analytics";
 
 const socialLinks = [
   {
@@ -231,8 +233,8 @@ const Home = () => (
         {/* Soft backglow inside the card */}
         <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-blue-500/5 via-transparent to-purple-500/5 group-hover:from-blue-500/10 group-hover:to-purple-500/10 transition-all duration-500 pointer-events-none" />
 
-        {/* Availability Badge */}
-        <div className="mb-6 relative z-10">
+        {/* Availability Badge & Live Visits */}
+        <div className="mb-6 relative z-10 flex flex-col items-center gap-2.5">
           <span className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-xs sm:text-sm font-bold tracking-wide shadow-sm">
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -240,6 +242,7 @@ const Home = () => (
             </span>
             Open to Full Stack & AI Engineering Opportunities
           </span>
+          <LiveVisitsBadge variant="hero" />
         </div>
 
         {/* Line 1: Name */}
@@ -310,6 +313,7 @@ const Home = () => (
         <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-4 w-full mb-6">
           <motion.a
             href="#projects"
+            onClick={() => trackEvent("cta_clicked", { label: "View My Work", source: "hero" })}
             className="px-7 py-3.5 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 rounded-full font-bold text-white text-sm sm:text-base shadow-lg shadow-blue-500/25 hover:shadow-purple-500/30 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}
@@ -320,6 +324,7 @@ const Home = () => (
           <motion.a
             href="/DineshKumar-FSD-Resume.pdf"
             download="DineshKumar-FSD-Resume.pdf"
+            onClick={() => trackEvent("resume_action", { action: "download", source: "hero" })}
             className="px-7 py-3.5 bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 rounded-full font-bold text-sm sm:text-base shadow-md transition-all duration-300 flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}
@@ -332,6 +337,7 @@ const Home = () => (
             href="https://github.com/dineshkumar-mb"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent("outbound_click", { platform: "GitHub", source: "hero_cta", url: "https://github.com/dineshkumar-mb" })}
             className="px-5 py-3.5 bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 rounded-full font-bold text-slate-800 dark:text-white text-sm sm:text-base border border-slate-200 dark:border-white/10 transition-all duration-300 flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}
@@ -349,6 +355,7 @@ const Home = () => (
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("outbound_click", { platform: item.name, source: "hero_social", url: item.url })}
               className={`text-xl text-slate-600 dark:text-gray-300 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-full p-2.5 shadow-sm transition-all duration-300 hover:scale-110 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${item.hoverClass}`}
               aria-label={item.name}
             >

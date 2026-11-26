@@ -23,6 +23,7 @@ import {
 import { SiMongodb, SiGoogle } from "react-icons/si";
 import SEO from "../Components/SEO";
 import ArchitectureDiagram from "../Components/ArchitectureDiagram";
+import { trackEvent } from "../services/analytics";
 
 const caseStudies = {
   "innoide": {
@@ -309,7 +310,14 @@ const ProjectCaseStudy = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [id]);
+    if (project) {
+      trackEvent("case_study_viewed", {
+        project_id: id,
+        project_title: project.title,
+        is_professional: !!project.isProfessional,
+      });
+    }
+  }, [id, project]);
 
   if (!project) {
     return (
@@ -384,6 +392,7 @@ const ProjectCaseStudy = () => {
               href={project.live}
               target="_blank"
               rel="noreferrer"
+              onClick={() => trackEvent("project_live_demo_clicked", { project_id: id, project_title: project.title, source: "case_study" })}
               aria-label={`Open live demo for ${project.title} in a new tab`}
               className="px-7 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full shadow-lg shadow-blue-500/25 transition-transform hover:scale-105 flex items-center gap-2 text-sm focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
             >
@@ -399,6 +408,7 @@ const ProjectCaseStudy = () => {
                 href={project.github}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackEvent("project_github_clicked", { project_id: id, project_title: project.title, source: "case_study" })}
                 aria-label={`View source code for ${project.title} on GitHub in a new tab`}
                 className="px-7 py-3 bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 text-slate-800 dark:text-white font-bold rounded-full shadow-md transition-transform hover:scale-105 flex items-center gap-2 border border-slate-300 dark:border-white/10 text-sm focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
               >
@@ -409,6 +419,7 @@ const ProjectCaseStudy = () => {
             {project.articleSlug && (
               <Link
                 to={`/blog/${project.articleSlug}`}
+                onClick={() => trackEvent("blog_article_clicked", { slug: project.articleSlug, source: "case_study", project_id: id })}
                 className="px-7 py-3 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-bold rounded-full shadow-lg shadow-purple-500/25 transition-transform hover:scale-105 flex items-center gap-2 text-sm focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:outline-none"
               >
                 <FaBook aria-hidden="true" /> Read Architecture Article

@@ -10,6 +10,7 @@ import ProjectReference from "../Components/blog/ProjectReference";
 import ShareButtons from "../Components/blog/ShareButtons";
 import RelatedArticles from "../Components/blog/RelatedArticles";
 import { getBlogPostBySlug, getRelatedPosts } from "../data/blogPosts";
+import { trackEvent } from "../services/analytics";
 
 const BlogPost = () => {
   const { slug } = useParams();
@@ -18,7 +19,15 @@ const BlogPost = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [slug]);
+    if (post) {
+      trackEvent("blog_article_viewed", {
+        slug: post.slug,
+        title: post.title,
+        category: post.category,
+        read_time: post.readTime,
+      });
+    }
+  }, [slug, post]);
 
   if (!post) {
     return (

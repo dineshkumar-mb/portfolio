@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import { FaLinkedin, FaGithub, FaEnvelope, FaFileAlt, FaMapMarkerAlt, FaPaperPlane } from "react-icons/fa";
+import { trackEvent } from "../services/analytics";
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: "", email: "", message: "", honeypot: "" });
@@ -9,6 +10,7 @@ const Contact = () => {
   const [isSent, setIsSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const hasStartedForm = useRef(false);
 
   // Ping the backend to wake it up if it's sleeping (useful for Render free tier)
   useEffect(() => {
@@ -42,6 +44,10 @@ const Contact = () => {
   };
 
   const handleChange = (e) => {
+    if (!hasStartedForm.current && e.target.name !== "honeypot") {
+      hasStartedForm.current = true;
+      trackEvent("contact_form_started", { first_field: e.target.name });
+    }
     setFormData({ ...formData, [e.target.name]: e.target.value });
     if (fieldErrors[e.target.name]) {
       setFieldErrors({ ...fieldErrors, [e.target.name]: "" });
@@ -59,11 +65,13 @@ const Contact = () => {
     }
 
     if (!validate()) {
+      trackEvent("contact_form_validation_error");
       return;
     }
 
     setLoading(true);
     setError("");
+    trackEvent("contact_form_submit_attempted");
 
     try {
       const backendUrl = import.meta.env.VITE_BACKEND_URL || "https://portfolio-backend-n0zk.onrender.com";
@@ -81,15 +89,20 @@ const Contact = () => {
 
       if (response.data?.success) {
         setIsSent(true);
+        hasStartedForm.current = false;
         setFormData({ name: "", email: "", message: "", honeypot: "" });
         setFieldErrors({});
+        trackEvent("contact_form_submitted", { status: "success" });
       } else {
+        trackEvent("contact_form_failed", { reason: "server_rejected" });
         setError(response.data?.message || "Failed to send message. Please try sending a direct email.");
       }
     } catch (err) {
       console.error("Contact form send error:", err);
+      const isTimeout = err.code === "ECONNABORTED" || err.message?.includes("timeout");
+      trackEvent("contact_form_failed", { reason: isTimeout ? "timeout" : "network_error" });
       let errorMessage = "Something went wrong sending your message. Please reach out directly via email.";
-      if (err.code === "ECONNABORTED" || err.message?.includes("timeout")) {
+      if (isTimeout) {
         errorMessage = "Server wakeup timed out. Please click 'Email Me' above or try again in a few seconds.";
       } else if (err.response?.data?.error) {
         errorMessage = err.response.data.error;
@@ -146,6 +159,7 @@ const Contact = () => {
           <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-center">
             <a
               href="mailto:dineshkumarmannibrundha@gmail.com"
+              onClick={() => trackEvent("contact_direct_email_clicked", { source: "contact_cta_bar" })}
               className="px-6 py-3 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold text-sm shadow-lg hover:shadow-blue-500/25 transition-all flex items-center gap-2 transform hover:-translate-y-0.5"
             >
               <FaEnvelope /> Email Me Directly
@@ -153,6 +167,7 @@ const Contact = () => {
             <a
               href="/DineshKumar-FSD-Resume.pdf"
               download="DineshKumar-FSD-Resume.pdf"
+              onClick={() => trackEvent("resume_action", { action: "download", source: "contact_cta_bar" })}
               className="px-6 py-3 rounded-full bg-white dark:bg-white/10 hover:bg-slate-100 dark:hover:bg-white/20 text-slate-800 dark:text-white font-bold text-sm border border-slate-300 dark:border-white/20 transition-all flex items-center gap-2"
             >
               <FaFileAlt className="text-blue-500 dark:text-blue-400" /> Resume
@@ -264,6 +279,13 @@ const Contact = () => {
                   download={link.download}
                   target={link.url.startsWith("http") ? "_blank" : undefined}
                   rel={link.url.startsWith("http") ? "noopener noreferrer" : undefined}
+                  onClick={() => {
+                    if (link.download) {
+                      trackEvent("resume_action", { action: "download", source: "contact_card" });
+                    } else {
+                      trackEvent("outbound_click", { platform: link.label, source: "contact_card", url: link.url });
+                    }
+                  }}
                   className="flex flex-col p-4 bg-white/60 dark:bg-gray-900/30 backdrop-blur-md rounded-2xl border border-slate-200/70 dark:border-white/10 shadow-sm hover:shadow-md hover:border-blue-500/40 hover:-translate-y-1 transition-all duration-300 group"
                 >
                   <div className="flex items-center gap-3 mb-1.5">

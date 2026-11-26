@@ -6,6 +6,7 @@ import SEO from "../Components/SEO";
 import BlogHeader from "../Components/blog/BlogHeader";
 import BlogCard from "../Components/blog/BlogCard";
 import { blogPosts, blogCategories } from "../data/blogPosts";
+import { trackEvent } from "../services/analytics";
 
 const Blog = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -14,6 +15,11 @@ const Blog = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const handleCategorySelect = (cat) => {
+    setSelectedCategory(cat);
+    trackEvent("blog_filter_changed", { category: cat, source: "blog_page" });
+  };
 
   // Filter posts based on search query & selected category
   const filteredPosts = useMemo(() => {
@@ -32,6 +38,18 @@ const Blog = () => {
       return matchesCategory && matchesSearch;
     });
   }, [searchQuery, selectedCategory]);
+
+  useEffect(() => {
+    const trimmed = searchQuery.trim();
+    if (!trimmed) return;
+    const timer = setTimeout(() => {
+      trackEvent("blog_search_used", {
+        query: trimmed,
+        results_count: filteredPosts.length,
+      });
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [searchQuery, filteredPosts.length]);
 
   const featuredPost = useMemo(() => {
     return blogPosts.find((p) => p.featured) || blogPosts[0];
@@ -55,7 +73,7 @@ const Blog = () => {
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
           selectedCategory={selectedCategory}
-          setSelectedCategory={setSelectedCategory}
+          setSelectedCategory={handleCategorySelect}
           categories={blogCategories}
         />
 
@@ -87,7 +105,10 @@ const Blog = () => {
                   </span>
                 </div>
 
-                <Link to={`/blog/${featuredPost.slug}`}>
+                <Link
+                  to={`/blog/${featuredPost.slug}`}
+                  onClick={() => trackEvent("blog_article_clicked", { slug: featuredPost.slug, title: featuredPost.title, category: featuredPost.category, source: "blog_featured" })}
+                >
                   <h2 className="text-2xl md:text-4xl font-black text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-tight">
                     {featuredPost.title}
                   </h2>
@@ -111,6 +132,7 @@ const Blog = () => {
 
                   <Link
                     to={`/blog/${featuredPost.slug}`}
+                    onClick={() => trackEvent("blog_article_clicked", { slug: featuredPost.slug, title: featuredPost.title, category: featuredPost.category, source: "blog_featured_cta" })}
                     className="px-6 py-3 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold text-sm shadow-md transition-transform hover:scale-105 flex items-center gap-2"
                   >
                     Read Full Article <FaArrowRight className="text-xs" />

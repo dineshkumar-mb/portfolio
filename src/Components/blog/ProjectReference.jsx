@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { FaExternalLinkAlt, FaFolderOpen, FaArrowRight } from "react-icons/fa";
+import { trackEvent } from "../../services/analytics";
 
 const ProjectReference = ({ projectTitle, projectSlug, projectLink }) => {
   if (!projectTitle) return null;
@@ -24,6 +25,7 @@ const ProjectReference = ({ projectTitle, projectSlug, projectLink }) => {
           {projectSlug && (
             <Link
               to={`/projects/${projectSlug}`}
+              onClick={() => trackEvent("project_case_study_clicked", { project_id: projectSlug, project_title: projectTitle, source: "blog_reference" })}
               className="px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs md:text-sm shadow-md transition-all flex items-center gap-2"
             >
               View Case Study <FaArrowRight className="text-xs" />
@@ -35,6 +37,7 @@ const ProjectReference = ({ projectTitle, projectSlug, projectLink }) => {
               href={projectLink}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("project_live_demo_clicked", { project_id: projectSlug, project_title: projectTitle, source: "blog_reference" })}
               className="px-5 py-2.5 rounded-full bg-white dark:bg-white/10 text-slate-800 dark:text-white font-bold text-xs md:text-sm border border-slate-300 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/20 transition-all flex items-center gap-2"
             >
               Live Demo <FaExternalLinkAlt className="text-xs" />

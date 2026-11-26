@@ -14,6 +14,7 @@ import {
 import StreamifyImg from "../assets/Streamify.png";
 import TaskflowImg from "../assets/Taskflow.png";
 import EmiPlatformImg from "../assets/emi-platform.png";
+import { trackEvent } from "../services/analytics";
 
 const allProjects = [
   {
@@ -321,7 +322,10 @@ const Project = () => {
           {categories.map((cat) => (
             <button
               key={cat}
-              onClick={() => setActiveCategory(cat)}
+              onClick={() => {
+                setActiveCategory(cat);
+                trackEvent("project_filter_changed", { category: cat });
+              }}
               className={`px-5 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${activeCategory === cat
                 ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white border-transparent shadow-md shadow-blue-500/20 scale-105"
                 : "bg-white/70 dark:bg-white/5 text-slate-600 dark:text-gray-300 border-slate-200/80 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white"
@@ -394,6 +398,7 @@ const Project = () => {
                         href={proj.link}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => trackEvent("project_live_demo_clicked", { project_id: proj.id, project_title: proj.title, source: "card_image_overlay" })}
                         aria-label={`Visit live demo for ${proj.title} (opens in new tab)`}
                         title="Visit Live Application"
                         className="w-9 h-9 rounded-full flex justify-center items-center bg-black/70 backdrop-blur-md border border-white/20 hover:bg-blue-600 text-white transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:outline-none"
@@ -453,6 +458,7 @@ const Project = () => {
                     <div className="flex items-center justify-between w-full pt-1">
                       <Link
                         to={proj.caseStudyRoute}
+                        onClick={() => trackEvent("project_case_study_clicked", { project_id: proj.id, project_title: proj.title, category: proj.category })}
                         className="px-4 py-2 rounded-xl bg-blue-600/10 hover:bg-blue-600 text-blue-600 hover:text-white dark:text-blue-400 dark:hover:text-white font-bold text-xs transition-all flex items-center gap-1.5 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                       >
                         <span>Case Study</span>
@@ -473,6 +479,7 @@ const Project = () => {
                             href={proj.github}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onClick={() => trackEvent("project_github_clicked", { project_id: proj.id, project_title: proj.title, source: "project_card" })}
                             aria-label={`View ${proj.title} source code on GitHub`}
                             className="p-2 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                             title="View Source on GitHub"
@@ -485,6 +492,7 @@ const Project = () => {
                           href={proj.link}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() => trackEvent("project_live_demo_clicked", { project_id: proj.id, project_title: proj.title, source: "project_card_button" })}
                           aria-label={`View live demo of ${proj.title}`}
                           className="px-3.5 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-bold text-xs hover:scale-105 transition-transform flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                         >
@@ -505,7 +513,10 @@ const Project = () => {
         {activeCategory === "Featured (Top 6)" && (
           <div className="flex justify-center mt-14">
             <button
-              onClick={() => setActiveCategory("All Projects (12)")}
+              onClick={() => {
+                setActiveCategory("All Projects (12)");
+                trackEvent("project_view_all_clicked", { total_projects: allProjects.length });
+              }}
               className="px-8 py-3.5 rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 font-bold text-sm shadow-lg hover:scale-105 transition-all duration-300 flex items-center gap-2"
             >
               <span>View All  Projects</span>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { FaLinkedin, FaTwitter, FaLink, FaCheck } from "react-icons/fa";
+import { trackEvent } from "../../services/analytics";
 
 const ShareButtons = ({ title, url }) => {
   const [copied, setCopied] = useState(false);
@@ -15,6 +16,7 @@ const ShareButtons = ({ title, url }) => {
     try {
       await navigator.clipboard.writeText(articleUrl);
       setCopied(true);
+      trackEvent("article_shared", { platform: "copy_link", title, url: articleUrl });
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       console.error("Failed to copy link: ", err);
@@ -31,6 +33,7 @@ const ShareButtons = ({ title, url }) => {
         href={linkedinShare}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackEvent("article_shared", { platform: "linkedin", title, url: articleUrl })}
         className="p-2.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
         title="Share on LinkedIn"
       >
@@ -41,6 +44,7 @@ const ShareButtons = ({ title, url }) => {
         href={twitterShare}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackEvent("article_shared", { platform: "twitter", title, url: articleUrl })}
         className="p-2.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-gray-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
         title="Share on X (Twitter)"
       >
