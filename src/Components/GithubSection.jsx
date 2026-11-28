@@ -23,7 +23,7 @@ const pinnedPrivateRepos = [
     repo: "innotrat-labs/inno-ide",
     isPrivate: true,
     language: "React.js",
-    langColor: "bg-cyan-400",
+    langColor: "bg-pine-400",
     description: "Industrial Automation Workflow & Virtual Sensor Simulation Platform used by 50+ internal engineers.",
     link: "https://ide.innotrat.in/",
     badge: "Enterprise Repository (Private)",
@@ -56,7 +56,7 @@ const initialCuratedRepos = [
     repo: "dineshkumar-mb/Brand-os-multi-agent",
     isPrivate: false,
     language: "TypeScript",
-    langColor: "bg-blue-600",
+    langColor: "bg-pine-600",
     description: "Autonomous Multi-Agent AI Platform for Personal Brand Growth. Scrapes tech trends, conducts deep research, and publishes daily.",
     link: "https://github.com/dineshkumar-mb/Brand-os-multi-agent",
     badge: "Open Source",
@@ -98,7 +98,7 @@ const initialCuratedRepos = [
     repo: "dineshkumar-mb/carrier-os-client",
     isPrivate: false,
     language: "TypeScript / React 19",
-    langColor: "bg-blue-600",
+    langColor: "bg-pine-600",
     description: "Autonomous career intelligence engine with 17-agent execution kernel, ATS analysis, and Socket.io traces.",
     link: "https://github.com/dineshkumar-mb/carrier-os-client",
     badge: "Open Source",
@@ -112,7 +112,7 @@ const initialCuratedRepos = [
     repo: "dineshkumar-mb/code-ReviewFrontend",
     isPrivate: false,
     language: "JavaScript / React",
-    langColor: "bg-purple-500",
+    langColor: "bg-clay-500",
     description: "Intelligent code reviewer delivering automated security audits, time-complexity analysis, and refactoring diffs.",
     link: "https://github.com/dineshkumar-mb/code-ReviewFrontend",
     badge: "Open Source",
@@ -125,19 +125,19 @@ const initialCuratedRepos = [
 const getLanguageColor = (lang) => {
   const map = {
     JavaScript: "bg-amber-400",
-    TypeScript: "bg-blue-500",
-    "React.js": "bg-cyan-400",
-    "React JS": "bg-cyan-400",
-    React: "bg-cyan-400",
+    TypeScript: "bg-pine-500",
+    "React.js": "bg-pine-400",
+    "React JS": "bg-pine-400",
+    React: "bg-pine-400",
     Python: "bg-emerald-500",
     HTML: "bg-orange-500",
-    CSS: "bg-purple-500",
+    CSS: "bg-clay-500",
     Rust: "bg-amber-700",
-    Go: "bg-cyan-500",
+    Go: "bg-pine-500",
     Shell: "bg-emerald-400",
-    PowerShell: "bg-blue-600",
+    PowerShell: "bg-pine-600",
   };
-  return map[lang] || "bg-cyan-400";
+  return map[lang] || "bg-pine-400";
 };
 
 const formatTimeAgo = (dateStr) => {
@@ -293,16 +293,16 @@ const GithubSection = () => {
   }, [repos, filter]);
 
   return (
-    <section id="github" className="py-24 bg-transparent text-slate-800 dark:text-white relative overflow-hidden">
+    <section id="github" className="py-24 bg-transparent text-paper-800 dark:text-white relative overflow-hidden">
       {/* Background Ambient Glows */}
-      <div className="absolute top-1/4 right-1/4 w-[400px] h-[400px] bg-slate-500/5 dark:bg-slate-500/10 rounded-full blur-[140px] -z-10 pointer-events-none" />
+      <div className="absolute top-1/4 right-1/4 w-[400px] h-[400px] bg-paper-500/5 dark:bg-paper-500/10 rounded-full blur-[140px] -z-10 pointer-events-none" />
 
       <div className="container mx-auto px-6 lg:px-16 relative z-10 max-w-6xl">
         
         {/* Section Header */}
         <div className="flex flex-col items-center mb-12 text-center">
           <motion.div
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-gray-300 text-xs font-bold uppercase tracking-wider mb-4 border border-slate-300 dark:border-white/10"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-paper-200/80 dark:bg-white/10 text-paper-700 dark:text-paper-300 text-xs font-bold uppercase tracking-wider mb-4 border border-paper-300 dark:border-white/10"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -312,7 +312,7 @@ const GithubSection = () => {
           </motion.div>
 
           <motion.h2
-            className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-slate-900 via-slate-700 to-slate-900 dark:from-white dark:via-gray-300 dark:to-white text-transparent bg-clip-text mb-3"
+            className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-paper-900 via-paper-700 to-paper-900 dark:from-white dark:via-paper-300 dark:to-white text-transparent bg-clip-text mb-3"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -322,7 +322,7 @@ const GithubSection = () => {
           </motion.h2>
 
           <motion.p
-            className="text-slate-600 dark:text-gray-300 max-w-2xl text-base leading-relaxed"
+            className="text-paper-600 dark:text-paper-300 max-w-2xl text-base leading-relaxed"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -332,7 +332,7 @@ const GithubSection = () => {
           </motion.p>
 
           <motion.div
-            className="w-24 h-1.5 bg-gradient-to-r from-slate-500 to-slate-800 dark:from-gray-500 dark:to-gray-300 rounded-full mt-4 mb-6"
+            className="w-24 h-1.5 bg-gradient-to-r from-paper-500 to-paper-800 dark:from-paper-500 dark:to-paper-300 rounded-full mt-4 mb-6"
             initial={{ width: 0 }}
             whileInView={{ width: 96 }}
             viewport={{ once: true }}
@@ -343,28 +343,28 @@ const GithubSection = () => {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="w-full max-w-3xl flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/60 dark:bg-gray-900/40 backdrop-blur-md border border-slate-200/80 dark:border-white/10 shadow-sm text-xs"
+            className="w-full max-w-3xl flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/60 dark:bg-paper-900/40 backdrop-blur-md border border-paper-200/80 dark:border-white/10 shadow-sm text-xs"
           >
             <div className="flex items-center gap-2.5">
               <span className="flex h-2.5 w-2.5 relative">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
               </span>
-              <span className="font-semibold text-slate-700 dark:text-gray-200">
+              <span className="font-semibold text-paper-700 dark:text-paper-200">
                 Live GitHub Sync Active
               </span>
-              <span className="text-slate-400 dark:text-gray-500 hidden sm:inline">•</span>
-              <span className="text-slate-600 dark:text-gray-400 hidden sm:inline">
+              <span className="text-paper-400 dark:text-paper-500 hidden sm:inline">•</span>
+              <span className="text-paper-600 dark:text-paper-400 hidden sm:inline">
                 {profileStats.publicRepos} Public Repos
               </span>
-              <span className="text-slate-400 dark:text-gray-500 hidden md:inline">•</span>
+              <span className="text-paper-400 dark:text-paper-500 hidden md:inline">•</span>
               <span className="text-emerald-600 dark:text-emerald-400 font-medium hidden md:inline truncate max-w-[280px]">
                 🔥 Latest commit: {profileStats.latestCommit.replace("dineshkumar-mb/", "")} ({profileStats.latestCommitDate})
               </span>
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-[11px] text-slate-500 dark:text-gray-400">
+              <span className="text-[11px] text-paper-500 dark:text-paper-400">
                 Synced {lastSyncTime}
               </span>
               <button
@@ -373,10 +373,10 @@ const GithubSection = () => {
                   fetchLiveGithubData(true);
                 }}
                 disabled={isSyncing}
-                className="px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 text-slate-800 dark:text-white font-medium flex items-center gap-1.5 transition-all active:scale-95 disabled:opacity-50"
+                className="px-2.5 py-1 rounded-lg bg-paper-200/80 dark:bg-white/10 hover:bg-paper-300 dark:hover:bg-white/20 text-paper-800 dark:text-white font-medium flex items-center gap-1.5 transition-all active:scale-95 disabled:opacity-50"
                 title="Sync now from GitHub API"
               >
-                <FaSyncAlt className={`${isSyncing ? "animate-spin text-blue-500" : ""}`} size={11} />
+                <FaSyncAlt className={`${isSyncing ? "animate-spin text-pine-500" : ""}`} size={11} />
                 <span>{isSyncing ? "Syncing..." : "Sync"}</span>
               </button>
             </div>
@@ -385,13 +385,13 @@ const GithubSection = () => {
 
         {/* Repositories Section Header & Filter Tabs */}
         <div className="mb-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-3 border-b border-slate-200/80 dark:border-white/10">
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <FaCodeBranch className="text-blue-500" /> Repositories & Engineering Artifacts
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-3 border-b border-paper-200/80 dark:border-white/10">
+            <h3 className="text-xl font-bold text-paper-900 dark:text-white flex items-center gap-2">
+              <FaCodeBranch className="text-pine-500" /> Repositories & Engineering Artifacts
             </h3>
 
             {/* Filter Tabs */}
-            <div className="flex items-center bg-slate-200/80 dark:bg-white/10 rounded-full p-1 border border-slate-300 dark:border-white/10 text-xs">
+            <div className="flex items-center bg-paper-200/80 dark:bg-white/10 rounded-full p-1 border border-paper-300 dark:border-white/10 text-xs">
               <button
                 onClick={() => {
                   setFilter("all");
@@ -399,8 +399,8 @@ const GithubSection = () => {
                 }}
                 className={`px-3 py-1 rounded-full font-medium transition-all ${
                   filter === "all"
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white"
+                    ? "bg-pine-600 text-white shadow-sm"
+                    : "text-paper-600 dark:text-paper-400 hover:text-paper-900 dark:hover:text-white"
                 }`}
               >
                 All Featured ({repos.length})
@@ -412,8 +412,8 @@ const GithubSection = () => {
                 }}
                 className={`px-3 py-1 rounded-full font-medium transition-all flex items-center gap-1 ${
                   filter === "recent"
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white"
+                    ? "bg-pine-600 text-white shadow-sm"
+                    : "text-paper-600 dark:text-paper-400 hover:text-paper-900 dark:hover:text-white"
                 }`}
               >
                 <FaFire className="text-amber-400" size={11} /> Recently Pushed
@@ -425,8 +425,8 @@ const GithubSection = () => {
                 }}
                 className={`px-3 py-1 rounded-full font-medium transition-all flex items-center gap-1 ${
                   filter === "enterprise"
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white"
+                    ? "bg-pine-600 text-white shadow-sm"
+                    : "text-paper-600 dark:text-paper-400 hover:text-paper-900 dark:hover:text-white"
                 }`}
               >
                 <FaLock size={10} /> Enterprise Private
@@ -445,46 +445,46 @@ const GithubSection = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.4, delay: idx * 0.05 }}
-                  className="bg-white/70 dark:bg-gray-900/40 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-white/10 p-5 flex flex-col justify-between hover:border-blue-500/40 hover:shadow-lg transition-all duration-300 group"
+                  className="bg-white/70 dark:bg-paper-900/40 backdrop-blur-md rounded-2xl border border-paper-200/80 dark:border-white/10 p-5 flex flex-col justify-between hover:border-pine-500/40 hover:shadow-lg transition-all duration-300 group"
                 >
                   <div>
                     {/* Top Meta: Repo Name + Badge */}
                     <div className="flex items-center justify-between gap-2 mb-2.5">
-                      <span className="font-mono text-xs text-slate-500 dark:text-gray-400 truncate">
+                      <span className="font-mono text-xs text-paper-500 dark:text-paper-400 truncate">
                         {repo.repo}
                       </span>
                       {repo.isPrivate ? (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-gray-300 border border-slate-200 dark:border-white/10 whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-paper-100 text-paper-700 dark:bg-white/10 dark:text-paper-300 border border-paper-200 dark:border-white/10 whitespace-nowrap">
                           <FaLock className="text-[9px]" /> Enterprise Private
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30 whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-pine-100 text-pine-700 dark:bg-pine-500/20 dark:text-pine-300 border border-pine-200 dark:border-pine-500/30 whitespace-nowrap">
                           Public Code
                         </span>
                       )}
                     </div>
 
                     {/* Title */}
-                    <h4 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-2">
+                    <h4 className="text-base font-bold text-paper-900 dark:text-white group-hover:text-pine-600 dark:group-hover:text-pine-400 transition-colors mb-2">
                       {repo.name}
                     </h4>
 
                     {/* Description */}
-                    <p className="text-slate-600 dark:text-gray-300 text-xs leading-relaxed line-clamp-3 mb-4">
+                    <p className="text-paper-600 dark:text-paper-300 text-xs leading-relaxed line-clamp-3 mb-4">
                       {repo.description}
                     </p>
                   </div>
 
                   {/* Card Footer */}
-                  <div className="pt-3 border-t border-slate-200/60 dark:border-white/5 flex items-center justify-between">
+                  <div className="pt-3 border-t border-paper-200/60 dark:border-white/5 flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <div className="flex items-center gap-1.5">
                         <span className={`w-2.5 h-2.5 rounded-full ${repo.langColor}`}></span>
-                        <span className="text-xs text-slate-600 dark:text-gray-400 font-medium">{repo.language}</span>
+                        <span className="text-xs text-paper-600 dark:text-paper-400 font-medium">{repo.language}</span>
                       </div>
 
                       {repo.pushedAt && (
-                        <span className="text-[11px] text-slate-400 dark:text-gray-500 font-normal">
+                        <span className="text-[11px] text-paper-400 dark:text-paper-500 font-normal">
                           {formatTimeAgo(repo.pushedAt)}
                         </span>
                       )}
@@ -496,7 +496,7 @@ const GithubSection = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackEvent("github_repo_clicked", { repo: repo.repo, is_private: true })}
-                        className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1.5"
+                        className="text-xs font-bold text-pine-600 dark:text-pine-400 hover:underline flex items-center gap-1.5"
                       >
                         Live Demo <FaExternalLinkAlt className="text-[10px]" />
                       </a>
@@ -506,7 +506,7 @@ const GithubSection = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackEvent("github_repo_clicked", { repo: repo.repo, is_private: false })}
-                        className="text-xs font-bold text-slate-800 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-1.5"
+                        className="text-xs font-bold text-paper-800 dark:text-white hover:text-pine-600 dark:hover:text-pine-400 flex items-center gap-1.5"
                       >
                         <FaGithub /> View Code ↗
                       </a>
@@ -523,7 +523,7 @@ const GithubSection = () => {
           
           {/* Main Stats Card */}
           <motion.div
-            className="w-full lg:w-1/2 p-2 bg-white/50 dark:bg-gray-900/40 backdrop-blur-md rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm"
+            className="w-full lg:w-1/2 p-2 bg-white/50 dark:bg-paper-900/40 backdrop-blur-md rounded-3xl border border-paper-200/80 dark:border-white/10 shadow-sm"
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -543,7 +543,7 @@ const GithubSection = () => {
 
           {/* Top Languages Card */}
           <motion.div
-            className="w-full lg:w-1/2 p-2 bg-white/50 dark:bg-gray-900/40 backdrop-blur-md rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm"
+            className="w-full lg:w-1/2 p-2 bg-white/50 dark:bg-paper-900/40 backdrop-blur-md rounded-3xl border border-paper-200/80 dark:border-white/10 shadow-sm"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -565,7 +565,7 @@ const GithubSection = () => {
 
         {/* Contribution Activity Calendar with Snake Game Animations */}
         <motion.div
-          className="w-full p-4 lg:p-6 bg-white/50 dark:bg-gray-900/40 backdrop-blur-md rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-sm"
+          className="w-full p-4 lg:p-6 bg-white/50 dark:bg-paper-900/40 backdrop-blur-md rounded-3xl border border-paper-200/80 dark:border-white/10 shadow-sm"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -585,7 +585,7 @@ const GithubSection = () => {
             target="_blank" 
             rel="noopener noreferrer"
             onClick={() => trackEvent("github_profile_clicked", { source: "github_section" })}
-            className="px-8 py-3.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm shadow-lg hover:opacity-90 transition-all flex items-center gap-2 transform hover:-translate-y-0.5"
+            className="px-8 py-3.5 rounded-full bg-paper-900 dark:bg-white text-white dark:text-paper-900 font-bold text-sm shadow-lg hover:opacity-90 transition-all flex items-center gap-2 transform hover:-translate-y-0.5"
           >
             <FaGithub size={18} /> Visit @{githubUsername} on GitHub
           </a>

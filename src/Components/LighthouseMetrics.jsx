@@ -60,7 +60,7 @@ const CircularProgress = ({ value, label, icon: Icon, delay }) => {
             stroke="currentColor"
             strokeWidth="8"
             fill="transparent"
-            className="text-slate-200 dark:text-slate-800"
+            className="text-paper-200 dark:text-paper-800"
           />
           {/* Progress Circle */}
           <motion.circle
@@ -78,14 +78,14 @@ const CircularProgress = ({ value, label, icon: Icon, delay }) => {
             style={{ filter: `drop-shadow(0 0 8px ${color}60)` }}
           />
         </svg>
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-800 dark:text-white">
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-paper-800 dark:text-white">
           <span className="text-3xl font-black tracking-tighter" style={{ color }}>
             {count}
           </span>
         </div>
       </div>
       <div className="mt-5 flex flex-col items-center text-center">
-        <div className="flex flex-col items-center gap-1.5 text-slate-700 dark:text-gray-300 font-bold">
+        <div className="flex flex-col items-center gap-1.5 text-paper-700 dark:text-paper-300 font-bold">
           <Icon className="text-xl" style={{ color }} />
           <span className="text-sm tracking-wide">{label}</span>
         </div>
@@ -103,7 +103,7 @@ const LighthouseMetrics = () => {
   ];
 
   return (
-    <section id="lighthouse" className="py-20 bg-transparent text-slate-800 dark:text-white relative overflow-hidden">
+    <section id="lighthouse" className="py-20 bg-transparent text-paper-800 dark:text-white relative overflow-hidden">
       {/* Background Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/5 dark:bg-emerald-500/10 rounded-full blur-[150px] -z-10 pointer-events-none" />
 
@@ -112,7 +112,7 @@ const LighthouseMetrics = () => {
         {/* Section Header */}
         <div className="flex flex-col items-center mb-16">
           <motion.p
-            className="text-slate-500 dark:text-[#aaa6c3] uppercase tracking-wider text-sm mb-2 font-bold"
+            className="text-paper-500 dark:text-[#bdb7aa] uppercase tracking-wider text-sm mb-2 font-bold"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -130,7 +130,7 @@ const LighthouseMetrics = () => {
             Lighthouse Metrics
           </motion.h2>
           <motion.p
-            className="text-slate-600 dark:text-gray-400 max-w-xl text-center mt-4 leading-relaxed"
+            className="text-paper-600 dark:text-paper-400 max-w-xl text-center mt-4 leading-relaxed"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -142,7 +142,7 @@ const LighthouseMetrics = () => {
 
         {/* Metrics Grid */}
         <motion.div
-          className="max-w-4xl mx-auto bg-white/60 dark:bg-gray-900/40 backdrop-blur-md rounded-3xl border border-slate-200 dark:border-white/10 shadow-lg p-10 flex flex-wrap justify-center gap-12 md:gap-20 transition-all duration-500 hover:border-emerald-500/40"
+          className="max-w-4xl mx-auto bg-white/60 dark:bg-paper-900/40 backdrop-blur-md rounded-3xl border border-paper-200 dark:border-white/10 shadow-lg p-10 flex flex-wrap justify-center gap-12 md:gap-20 transition-all duration-500 hover:border-emerald-500/40"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}

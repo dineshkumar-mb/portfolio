@@ -24,8 +24,8 @@ const ShareButtons = ({ title, url }) => {
   };
 
   return (
-    <div className="flex items-center gap-3 py-6 my-8 border-y border-slate-200/70 dark:border-white/10">
-      <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-gray-400 mr-2">
+    <div className="flex items-center gap-3 py-6 my-8 border-y border-paper-200/70 dark:border-white/10">
+      <span className="text-xs font-bold uppercase tracking-wider text-paper-500 dark:text-paper-400 mr-2">
         Share Article:
       </span>
 
@@ -34,7 +34,7 @@ const ShareButtons = ({ title, url }) => {
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackEvent("article_shared", { platform: "linkedin", title, url: articleUrl })}
-        className="p-2.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
+        className="p-2.5 rounded-full bg-paper-100 dark:bg-white/5 text-paper-700 dark:text-paper-300 hover:text-pine-600 dark:hover:text-pine-400 hover:bg-paper-200 dark:hover:bg-white/10 transition-colors"
         title="Share on LinkedIn"
       >
         <FaLinkedin size={16} />
@@ -45,7 +45,7 @@ const ShareButtons = ({ title, url }) => {
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackEvent("article_shared", { platform: "twitter", title, url: articleUrl })}
-        className="p-2.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-gray-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
+        className="p-2.5 rounded-full bg-paper-100 dark:bg-white/5 text-paper-700 dark:text-paper-300 hover:text-pine-500 dark:hover:text-pine-400 hover:bg-paper-200 dark:hover:bg-white/10 transition-colors"
         title="Share on X (Twitter)"
       >
         <FaTwitter size={16} />
@@ -53,7 +53,7 @@ const ShareButtons = ({ title, url }) => {
 
       <button
         onClick={handleCopyLink}
-        className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors text-xs font-semibold cursor-pointer"
+        className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-paper-100 dark:bg-white/5 text-paper-700 dark:text-paper-300 hover:text-clay-600 dark:hover:text-clay-400 hover:bg-paper-200 dark:hover:bg-white/10 transition-colors text-xs font-semibold cursor-pointer"
         title="Copy article link"
       >
         {copied ? (

@@ -13,11 +13,11 @@ const skillCategories = [
   {
     title: "Frontend Engineering",
     icon: FaLaptopCode,
-    color: "from-blue-500 to-cyan-400",
+    color: "from-pine-500 to-pine-400",
     themeClass: {
-      bg: "bg-blue-500/10",
-      text: "text-blue-500 dark:text-blue-400",
-      pillBg: "hover:bg-blue-500/10 hover:border-blue-500/30",
+      bg: "bg-pine-500/10",
+      text: "text-pine-500 dark:text-pine-400",
+      pillBg: "hover:bg-pine-500/10 hover:border-pine-500/30",
     },
     skills: [
       { name: "React.js", note: "Core focus • InnoIDE, TaskFlow & production apps" },
@@ -72,11 +72,11 @@ const skillCategories = [
   {
     title: "AI Engineering",
     icon: FaBrain,
-    color: "from-purple-500 to-pink-400",
+    color: "from-clay-500 to-clay-400",
     themeClass: {
-      bg: "bg-purple-500/10",
-      text: "text-purple-500 dark:text-purple-400",
-      pillBg: "hover:bg-purple-500/10 hover:border-purple-500/30",
+      bg: "bg-clay-500/10",
+      text: "text-clay-500 dark:text-clay-400",
+      pillBg: "hover:bg-clay-500/10 hover:border-clay-500/30",
     },
     skills: [
       { name: "RAG", note: "Document retrieval grounding in AI Financial Assistant" },
@@ -97,11 +97,11 @@ const skillCategories = [
   {
     title: "Engineering & Infrastructure",
     icon: FaCogs,
-    color: "from-indigo-500 to-purple-400",
+    color: "from-pine-500 to-clay-400",
     themeClass: {
-      bg: "bg-indigo-500/10",
-      text: "text-indigo-500 dark:text-indigo-400",
-      pillBg: "hover:bg-indigo-500/10 hover:border-indigo-500/30",
+      bg: "bg-pine-500/10",
+      text: "text-pine-500 dark:text-pine-400",
+      pillBg: "hover:bg-pine-500/10 hover:border-pine-500/30",
     },
     skills: [
       { name: "Redis", note: "In-memory caching, rate limiting & job states" },
@@ -157,18 +157,18 @@ const Skills = () => {
   return (
     <section
       id="skills"
-      className="py-24 bg-transparent text-slate-800 dark:text-white relative overflow-hidden"
+      className="py-24 bg-transparent text-paper-800 dark:text-white relative overflow-hidden"
     >
       {/* Background Ambient Glows */}
-      <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-blue-500/5 dark:bg-blue-500/10 rounded-full blur-[140px] -z-10 pointer-events-none" />
-      <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-purple-500/5 dark:bg-purple-500/10 rounded-full blur-[140px] -z-10 pointer-events-none" />
+      <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-pine-500/5 dark:bg-pine-500/10 rounded-full blur-[140px] -z-10 pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-clay-500/5 dark:bg-clay-500/10 rounded-full blur-[140px] -z-10 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         
         {/* Section Header */}
         <div className="flex flex-col items-center mb-16 text-center">
           <motion.p
-            className="text-slate-500 dark:text-[#aaa6c3] uppercase tracking-wider text-xs font-extrabold mb-2"
+            className="text-paper-500 dark:text-[#bdb7aa] uppercase tracking-wider text-xs font-extrabold mb-2"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -177,7 +177,7 @@ const Skills = () => {
             Technical Stack
           </motion.p>
           <motion.h2
-            className="text-4xl md:text-6xl font-black bg-gradient-to-r from-slate-900 via-blue-600 to-purple-600 dark:from-white dark:via-blue-400 dark:to-purple-500 text-transparent bg-clip-text pb-2"
+            className="text-4xl md:text-6xl font-black bg-gradient-to-r from-paper-900 via-pine-600 to-clay-600 dark:from-white dark:via-pine-400 dark:to-clay-500 text-transparent bg-clip-text pb-2"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -186,7 +186,7 @@ const Skills = () => {
             Core Technical Skills
           </motion.h2>
           <motion.p
-            className="text-slate-600 dark:text-gray-300 max-w-2xl text-base md:text-lg leading-relaxed mt-2"
+            className="text-paper-600 dark:text-paper-300 max-w-2xl text-base md:text-lg leading-relaxed mt-2"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
@@ -195,7 +195,7 @@ const Skills = () => {
             Demonstrated engineering expertise across frontend architecture, backend systems, data layers, AI engineering, and infrastructure.
           </motion.p>
           <motion.div
-            className="w-24 h-1.5 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full mt-4"
+            className="w-24 h-1.5 bg-gradient-to-r from-pine-500 to-clay-600 rounded-full mt-4"
             initial={{ width: 0 }}
             whileInView={{ width: 96 }}
             viewport={{ once: true }}
@@ -215,22 +215,22 @@ const Skills = () => {
             <motion.div
               key={categoryIndex}
               variants={cardVariants}
-              className={`bg-white/80 dark:bg-gray-900/40 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 rounded-3xl p-6 sm:p-8 flex flex-col transition-all duration-500 hover:shadow-xl dark:hover:shadow-[0_20px_50px_rgba(59,130,246,0.12)] hover:border-slate-300 dark:hover:border-blue-500/40 group relative overflow-hidden ${
+              className={`bg-white/80 dark:bg-paper-900/40 backdrop-blur-xl border border-paper-200/80 dark:border-white/10 rounded-3xl p-6 sm:p-8 flex flex-col transition-all duration-500 hover:shadow-xl dark:hover:shadow-[0_20px_50px_rgba(59,130,246,0.12)] hover:border-paper-300 dark:hover:border-pine-500/40 group relative overflow-hidden ${
                 categoryIndex === 4 ? "lg:col-span-2" : ""
               }`}
             >
               {/* Subtle inner hover glow */}
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/0 via-transparent to-purple-500/0 group-hover:from-blue-500/5 group-hover:to-purple-500/5 transition-all duration-500 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-br from-pine-500/0 via-transparent to-clay-500/0 group-hover:from-pine-500/5 group-hover:to-clay-500/5 transition-all duration-500 pointer-events-none" />
               
               <div className="flex items-center gap-4 mb-6 relative z-10">
                 <div className={`p-3.5 rounded-2xl ${category.themeClass.bg} ${category.themeClass.text} group-hover:scale-110 transition-transform duration-300 shadow-sm`}>
                   <category.icon aria-hidden="true" className="text-2xl" />
                 </div>
                 <div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
+                  <h3 className="text-xl sm:text-2xl font-bold text-paper-900 dark:text-white group-hover:text-pine-600 dark:group-hover:text-pine-400 transition-colors duration-300">
                     {category.title}
                   </h3>
-                  <span className="text-xs text-slate-500 dark:text-gray-400 font-medium">
+                  <span className="text-xs text-paper-500 dark:text-paper-400 font-medium">
                     {category.skills.length} core competencies
                   </span>
                 </div>
@@ -241,15 +241,15 @@ const Skills = () => {
                 {category.skills.map((skill, index) => (
                   <div
                     key={index}
-                    className={`flex flex-col gap-0.5 px-3.5 py-2.5 bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 rounded-2xl text-slate-800 dark:text-gray-200 text-sm font-semibold hover:border-slate-300 dark:hover:border-white/20 transition-all duration-200 cursor-default`}
+                    className={`flex flex-col gap-0.5 px-3.5 py-2.5 bg-paper-50/80 dark:bg-white/[0.03] border border-paper-200/70 dark:border-white/10 rounded-2xl text-paper-800 dark:text-paper-200 text-sm font-semibold hover:border-paper-300 dark:hover:border-white/20 transition-all duration-200 cursor-default`}
                   >
                     <div className="flex items-center gap-2">
                       <FaCheckCircle aria-hidden="true" className={`${category.themeClass.text} text-xs flex-shrink-0`} />
-                      <span className="font-bold text-slate-800 dark:text-white text-xs sm:text-sm">
+                      <span className="font-bold text-paper-800 dark:text-white text-xs sm:text-sm">
                         {skill.name}
                       </span>
                     </div>
-                    <span className="text-[11px] text-slate-500 dark:text-gray-400 pl-5 font-normal leading-tight">
+                    <span className="text-[11px] text-paper-500 dark:text-paper-400 pl-5 font-normal leading-tight">
                       {skill.note}
                     </span>
                   </div>
@@ -265,17 +265,17 @@ const Skills = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="bg-white/70 dark:bg-gray-900/40 backdrop-blur-xl rounded-3xl p-8 sm:p-10 border border-slate-200/80 dark:border-white/10 shadow-lg text-center"
+          className="bg-white/70 dark:bg-paper-900/40 backdrop-blur-xl rounded-3xl p-8 sm:p-10 border border-paper-200/80 dark:border-white/10 shadow-lg text-center"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pine-500/10 text-pine-600 dark:text-pine-400 text-xs font-bold uppercase tracking-wider mb-3">
             <FaCompass aria-hidden="true" className="text-xs" />
             <span>Active Growth & Research</span>
           </div>
 
-          <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mb-2">
+          <h3 className="text-2xl sm:text-3xl font-black text-paper-900 dark:text-white mb-2">
             Currently Exploring
           </h3>
-          <p className="text-slate-600 dark:text-gray-400 text-sm max-w-xl mx-auto mb-6">
+          <p className="text-paper-600 dark:text-paper-400 text-sm max-w-xl mx-auto mb-6">
             Technologies and engineering domains I am actively studying, evaluating, and applying in experimental projects.
           </p>
 
@@ -283,9 +283,9 @@ const Skills = () => {
             {exploringTopics.map((topic, i) => (
               <span
                 key={i}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-gray-300 text-xs sm:text-sm font-bold shadow-sm hover:scale-105 transition-transform"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-paper-50 dark:bg-white/5 border border-paper-200/80 dark:border-white/10 text-paper-700 dark:text-paper-300 text-xs sm:text-sm font-bold shadow-sm hover:scale-105 transition-transform"
               >
-                <span className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-pine-500 animate-pulse" />
                 <span>{topic}</span>
               </span>
             ))}

@@ -19,9 +19,9 @@ const buildCategories = [
     subtitle: "React.js • Node.js • MongoDB • REST APIs",
     description: "End-to-end web architectures with modern TypeScript, modular components, responsive state management, and resilient server-side services.",
     icon: Layers,
-    gradient: "from-blue-500 to-cyan-500",
-    iconColor: "text-blue-500",
-    iconBg: "bg-blue-50 dark:bg-blue-500/10",
+    gradient: "from-pine-500 to-pine-500",
+    iconColor: "text-pine-500",
+    iconBg: "bg-pine-50 dark:bg-pine-500/10",
     badge: "Core Engineering",
     highlights: ["Component Systems", "State Architecture", "RESTful APIs", "JWT / Auth"]
   },
@@ -41,9 +41,9 @@ const buildCategories = [
     subtitle: "RAG • LLM Function Calling • Agents • OCR",
     description: "Grounding LLMs with domain documents, vector databases, semantic search, prompt engineering, and asynchronous worker queues for complex workflows.",
     icon: Bot,
-    gradient: "from-purple-500 to-pink-500",
-    iconColor: "text-purple-500",
-    iconBg: "bg-purple-50 dark:bg-purple-500/10",
+    gradient: "from-clay-500 to-clay-500",
+    iconColor: "text-clay-500",
+    iconBg: "bg-clay-50 dark:bg-clay-500/10",
     badge: "GenAI & RAG",
     highlights: ["ChromaDB Vector Store", "Document OCR", "Gemini & OpenRouter", "BullMQ Queues"]
   },
@@ -88,11 +88,11 @@ const itemVariants = {
 
 const WhyHireMe = () => {
   return (
-    <section className="py-24 relative z-10 overflow-hidden bg-slate-50/50 dark:bg-[#070514]/60" id="what-i-build">
+    <section className="py-24 relative z-10 overflow-hidden bg-paper-50/50 dark:bg-[#191a16]/60" id="what-i-build">
       {/* Background Decorative Ambient */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl opacity-40 dark:opacity-20 pointer-events-none">
-        <div className="absolute top-[10%] -left-[10%] w-[500px] h-[500px] rounded-full bg-blue-500/20 blur-[130px]" />
-        <div className="absolute bottom-[10%] -right-[10%] w-[500px] h-[500px] rounded-full bg-purple-500/20 blur-[130px]" />
+        <div className="absolute top-[10%] -left-[10%] w-[500px] h-[500px] rounded-full bg-pine-500/20 blur-[130px]" />
+        <div className="absolute bottom-[10%] -right-[10%] w-[500px] h-[500px] rounded-full bg-clay-500/20 blur-[130px]" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
@@ -105,14 +105,14 @@ const WhyHireMe = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold text-xs uppercase tracking-wider mb-4 border border-blue-100 dark:border-blue-500/20">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pine-50 dark:bg-pine-500/10 text-pine-600 dark:text-pine-400 font-bold text-xs uppercase tracking-wider mb-4 border border-pine-100 dark:border-pine-500/20">
             <Sparkles size={14} />
             <span>Capability Summary</span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white mb-4 tracking-tight">
-            What I <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-500">Build</span>
+          <h2 className="text-4xl md:text-5xl font-black text-paper-900 dark:text-white mb-4 tracking-tight">
+            What I <span className="text-transparent bg-clip-text bg-gradient-to-r from-pine-600 to-clay-600 dark:from-pine-400 dark:to-clay-500">Build</span>
           </h2>
-          <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
+          <p className="text-paper-600 dark:text-paper-400 max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
             Delivering high-performance, maintainable software across full-stack applications, scalable SaaS systems, AI-powered products, and interactive workflow platforms.
           </p>
         </motion.div>
@@ -131,7 +131,7 @@ const WhyHireMe = () => {
               <motion.div
                 key={index}
                 variants={itemVariants}
-                className="group relative bg-white/80 dark:bg-gray-900/40 backdrop-blur-xl rounded-3xl p-7 border border-slate-200/80 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 transition-all duration-500 hover:shadow-xl dark:hover:shadow-[0_15px_35px_rgba(59,130,246,0.12)] hover:-translate-y-1 overflow-hidden flex flex-col h-full"
+                className="group relative bg-white/80 dark:bg-paper-900/40 backdrop-blur-xl rounded-3xl p-7 border border-paper-200/80 dark:border-white/10 hover:border-paper-300 dark:hover:border-white/20 transition-all duration-500 hover:shadow-xl dark:hover:shadow-[0_15px_35px_rgba(59,130,246,0.12)] hover:-translate-y-1 overflow-hidden flex flex-col h-full"
               >
                 {/* Gradient Top Border on hover */}
                 <div className={`absolute top-0 left-0 w-full h-1 bg-gradient-to-r ${item.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
@@ -141,26 +141,26 @@ const WhyHireMe = () => {
                     <div className={`w-13 h-13 rounded-2xl flex items-center justify-center p-3.5 ${item.iconBg} group-hover:scale-110 transition-transform duration-500 shadow-sm`}>
                       <Icon aria-hidden="true" className={`w-6 h-6 ${item.iconColor}`} />
                     </div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-gray-400 bg-slate-100 dark:bg-white/5 px-2.5 py-1 rounded-full border border-slate-200 dark:border-white/5">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-paper-400 dark:text-paper-400 bg-paper-100 dark:bg-white/5 px-2.5 py-1 rounded-full border border-paper-200 dark:border-white/5">
                       {item.badge}
                     </span>
                   </div>
                   
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1.5 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
+                  <h3 className="text-xl font-bold text-paper-900 dark:text-white mb-1.5 group-hover:text-pine-600 dark:group-hover:text-pine-400 transition-colors duration-300">
                     {item.title}
                   </h3>
 
-                  <p className="text-xs font-semibold text-blue-600 dark:text-cyan-400 mb-3 tracking-tight">
+                  <p className="text-xs font-semibold text-pine-600 dark:text-pine-400 mb-3 tracking-tight">
                     {item.subtitle}
                   </p>
                   
-                  <p className="text-slate-600 dark:text-gray-300 text-sm leading-relaxed mb-5 flex-1">
+                  <p className="text-paper-600 dark:text-paper-300 text-sm leading-relaxed mb-5 flex-1">
                     {item.description}
                   </p>
 
-                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100 dark:border-white/5">
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-paper-100 dark:border-white/5">
                     {item.highlights.map((h, hIdx) => (
-                      <span key={hIdx} className="text-[11px] font-semibold text-slate-600 dark:text-gray-400 bg-slate-100/80 dark:bg-white/5 px-2 py-0.5 rounded-md">
+                      <span key={hIdx} className="text-[11px] font-semibold text-paper-600 dark:text-paper-400 bg-paper-100/80 dark:bg-white/5 px-2 py-0.5 rounded-md">
                         {h}
                       </span>
                     ))}
@@ -177,20 +177,20 @@ const WhyHireMe = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="bg-white/70 dark:bg-gray-900/40 backdrop-blur-xl rounded-3xl p-8 sm:p-10 border border-slate-200/80 dark:border-white/10 shadow-lg relative overflow-hidden"
+          className="bg-white/70 dark:bg-paper-900/40 backdrop-blur-xl rounded-3xl p-8 sm:p-10 border border-paper-200/80 dark:border-white/10 shadow-lg relative overflow-hidden"
         >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-slate-200 dark:border-white/10">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-paper-200 dark:border-white/10">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 text-xs font-bold uppercase tracking-wider mb-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-clay-50 dark:bg-clay-500/10 text-clay-600 dark:text-clay-400 text-xs font-bold uppercase tracking-wider mb-2">
                 <Cpu aria-hidden="true" size={14} />
                 <span>Engineering Philosophy</span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+              <h3 className="text-2xl sm:text-3xl font-black text-paper-900 dark:text-white">
                 How I Build
               </h3>
             </div>
 
-            <p className="text-slate-600 dark:text-gray-300 text-sm sm:text-base max-w-xl leading-relaxed">
+            <p className="text-paper-600 dark:text-paper-300 text-sm sm:text-base max-w-xl leading-relaxed">
               "I focus on maintainable components, predictable state management, clear API boundaries, asynchronous processing for heavy workloads, and measurable product outcomes."
             </p>
           </div>
@@ -200,17 +200,17 @@ const WhyHireMe = () => {
             {philosophySteps.map((item, idx) => (
               <div 
                 key={idx}
-                className="bg-slate-50/70 dark:bg-white/5 p-4 rounded-2xl border border-slate-200/60 dark:border-white/5 flex flex-col justify-between"
+                className="bg-paper-50/70 dark:bg-white/5 p-4 rounded-2xl border border-paper-200/60 dark:border-white/5 flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-xs font-black text-blue-600 dark:text-cyan-400 block mb-1">
+                  <span className="text-xs font-black text-pine-600 dark:text-pine-400 block mb-1">
                     {item.step}
                   </span>
-                  <h4 className="text-base font-bold text-slate-800 dark:text-white mb-1.5">
+                  <h4 className="text-base font-bold text-paper-800 dark:text-white mb-1.5">
                     {item.name}
                   </h4>
                 </div>
-                <p className="text-xs text-slate-500 dark:text-gray-400 leading-relaxed mt-2">
+                <p className="text-xs text-paper-500 dark:text-paper-400 leading-relaxed mt-2">
                   {item.desc}
                 </p>
               </div>

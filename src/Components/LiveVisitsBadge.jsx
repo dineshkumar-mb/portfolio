@@ -35,7 +35,7 @@ const LiveVisitsBadge = ({ variant = "footer" }) => {
 
     return (
       <div
-        className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-slate-100/90 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-gray-300 shadow-sm"
+        className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-paper-100/90 dark:bg-white/5 border border-paper-200/80 dark:border-white/10 text-xs font-semibold text-paper-700 dark:text-paper-300 shadow-sm"
         aria-label={`Live portfolio visits: ${stats.totalVisits}`}
       >
         <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-bold">
@@ -45,17 +45,17 @@ const LiveVisitsBadge = ({ variant = "footer" }) => {
           </span>
           {stats.activeVisitors ? `${stats.activeVisitors} Live` : "Live"}
         </span>
-        <span className="text-slate-300 dark:text-white/20">•</span>
+        <span className="text-paper-300 dark:text-white/20">•</span>
         <span className="inline-flex items-center gap-1.5">
-          <FaEye aria-hidden="true" className="text-blue-500 text-[11px]" />
-          <strong className="text-slate-900 dark:text-white">{formatCount(stats.totalVisits)}</strong> visits
+          <FaEye aria-hidden="true" className="text-pine-500 text-[11px]" />
+          <strong className="text-paper-900 dark:text-white">{formatCount(stats.totalVisits)}</strong> visits
         </span>
         {typeof stats.uniqueVisitors === "number" && (
           <>
-            <span className="text-slate-300 dark:text-white/20 hidden sm:inline">•</span>
+            <span className="text-paper-300 dark:text-white/20 hidden sm:inline">•</span>
             <span className="hidden sm:inline-flex items-center gap-1.5">
-              <FaUsers aria-hidden="true" className="text-purple-500 text-[11px]" />
-              <strong className="text-slate-900 dark:text-white">{formatCount(stats.uniqueVisitors)}</strong> visitors
+              <FaUsers aria-hidden="true" className="text-clay-500 text-[11px]" />
+              <strong className="text-paper-900 dark:text-white">{formatCount(stats.uniqueVisitors)}</strong> visitors
             </span>
           </>
         )}
@@ -65,7 +65,7 @@ const LiveVisitsBadge = ({ variant = "footer" }) => {
 
   return (
     <div
-      className="flex flex-wrap items-center justify-center gap-3 px-4 py-2 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 text-xs text-slate-600 dark:text-gray-300 shadow-sm"
+      className="flex flex-wrap items-center justify-center gap-3 px-4 py-2 rounded-2xl bg-paper-100/80 dark:bg-white/[0.04] border border-paper-200/80 dark:border-white/10 text-xs text-paper-600 dark:text-paper-300 shadow-sm"
       aria-live="polite"
     >
       <span className="inline-flex items-center gap-2 font-bold text-emerald-600 dark:text-emerald-400">
@@ -78,13 +78,13 @@ const LiveVisitsBadge = ({ variant = "footer" }) => {
           : "Live Portfolio Visits"}
       </span>
 
-      <span className="text-slate-300 dark:text-white/15">|</span>
+      <span className="text-paper-300 dark:text-white/15">|</span>
 
       {hasBackendStats ? (
         <>
           <span className="inline-flex items-center gap-1.5">
-            <FaEye aria-hidden="true" className="text-blue-500" />
-            <strong className="text-slate-900 dark:text-white font-bold">
+            <FaEye aria-hidden="true" className="text-pine-500" />
+            <strong className="text-paper-900 dark:text-white font-bold">
               {formatCount(stats.totalVisits)}
             </strong>
             <span>Total Visits</span>
@@ -92,10 +92,10 @@ const LiveVisitsBadge = ({ variant = "footer" }) => {
 
           {typeof stats.uniqueVisitors === "number" && (
             <>
-              <span className="text-slate-300 dark:text-white/15">•</span>
+              <span className="text-paper-300 dark:text-white/15">•</span>
               <span className="inline-flex items-center gap-1.5">
-                <FaUsers aria-hidden="true" className="text-purple-500" />
-                <strong className="text-slate-900 dark:text-white font-bold">
+                <FaUsers aria-hidden="true" className="text-clay-500" />
+                <strong className="text-paper-900 dark:text-white font-bold">
                   {formatCount(stats.uniqueVisitors)}
                 </strong>
                 <span>Visitors</span>
@@ -105,10 +105,10 @@ const LiveVisitsBadge = ({ variant = "footer" }) => {
 
           {typeof stats.todayVisits === "number" && (
             <>
-              <span className="text-slate-300 dark:text-white/15 hidden sm:inline">•</span>
+              <span className="text-paper-300 dark:text-white/15 hidden sm:inline">•</span>
               <span className="hidden sm:inline-flex items-center gap-1.5">
-                <FaCalendarDay aria-hidden="true" className="text-cyan-500" />
-                <strong className="text-slate-900 dark:text-white font-bold">
+                <FaCalendarDay aria-hidden="true" className="text-pine-500" />
+                <strong className="text-paper-900 dark:text-white font-bold">
                   {formatCount(stats.todayVisits)}
                 </strong>
                 <span>Today</span>
@@ -117,7 +117,7 @@ const LiveVisitsBadge = ({ variant = "footer" }) => {
           )}
         </>
       ) : (
-        <span className="text-slate-500 dark:text-gray-400 font-medium">
+        <span className="text-paper-500 dark:text-paper-400 font-medium">
           {stats.source === "pending" ? "Syncing live visit counter..." : "Analytics telemetry active"}
         </span>
       )}

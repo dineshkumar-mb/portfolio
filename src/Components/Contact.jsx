@@ -114,10 +114,10 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-transparent text-slate-800 dark:text-white relative overflow-hidden min-h-screen">
+    <section id="contact" className="py-24 bg-transparent text-paper-800 dark:text-white relative overflow-hidden min-h-screen">
       {/* Background Ambient Glows */}
-      <div className="absolute top-10 right-1/3 w-[350px] h-[350px] bg-purple-500/5 dark:bg-purple-500/10 rounded-full blur-[120px] -z-10 pointer-events-none" />
-      <div className="absolute bottom-10 left-1/3 w-[350px] h-[350px] bg-blue-500/5 dark:bg-blue-500/10 rounded-full blur-[120px] -z-10 pointer-events-none" />
+      <div className="absolute top-10 right-1/3 w-[350px] h-[350px] bg-clay-500/5 dark:bg-clay-500/10 rounded-full blur-[120px] -z-10 pointer-events-none" />
+      <div className="absolute bottom-10 left-1/3 w-[350px] h-[350px] bg-pine-500/5 dark:bg-pine-500/10 rounded-full blur-[120px] -z-10 pointer-events-none" />
 
       <div className="container mx-auto px-6 md:px-20 flex flex-col items-center relative z-10 max-w-6xl">
         
@@ -129,13 +129,13 @@ const Contact = () => {
           transition={{ duration: 0.6 }}
           className="flex flex-col items-center justify-center mb-8 text-center"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-500/10 dark:text-blue-300 border border-blue-200 dark:border-blue-500/20 text-xs font-bold uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pine-100 text-pine-800 dark:bg-pine-500/10 dark:text-pine-300 border border-pine-200 dark:border-pine-500/20 text-xs font-bold uppercase tracking-wider mb-4">
             <FaPaperPlane className="text-xs" /> Recruiter & Engineering Inquiries
           </div>
-          <h2 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-400 dark:via-indigo-300 dark:to-purple-400 text-transparent bg-clip-text mb-3">
+          <h2 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-pine-600 via-pine-600 to-clay-600 dark:from-pine-400 dark:via-pine-300 dark:to-clay-400 text-transparent bg-clip-text mb-3">
             Get In Touch
           </h2>
-          <p className="text-slate-600 dark:text-gray-300 text-base md:text-lg max-w-2xl leading-relaxed">
+          <p className="text-paper-600 dark:text-paper-300 text-base md:text-lg max-w-2xl leading-relaxed">
             Interested in discussing full-stack engineering, system architecture, or full-time opportunities? I’d love to connect.
           </p>
         </motion.div>
@@ -146,13 +146,13 @@ const Contact = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="w-full bg-gradient-to-r from-blue-600/10 via-purple-600/10 to-indigo-600/10 dark:from-blue-500/15 dark:via-purple-500/15 dark:to-indigo-500/15 border border-blue-500/20 dark:border-blue-400/30 rounded-2xl p-6 md:p-8 mb-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md backdrop-blur-md"
+          className="w-full bg-gradient-to-r from-pine-600/10 via-clay-600/10 to-pine-600/10 dark:from-pine-500/15 dark:via-clay-500/15 dark:to-pine-500/15 border border-pine-500/20 dark:border-pine-400/30 rounded-2xl p-6 md:p-8 mb-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md backdrop-blur-md"
         >
           <div className="text-center sm:text-left">
-            <h3 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white">
+            <h3 className="text-xl md:text-2xl font-bold text-paper-900 dark:text-white">
               Have a role that matches my background? Let's connect.
             </h3>
-            <p className="text-slate-600 dark:text-gray-300 text-sm mt-1">
+            <p className="text-paper-600 dark:text-paper-300 text-sm mt-1">
               Direct inbox response within 24 hours &bull; Chennai, India (Open to Remote & Relocation)
             </p>
           </div>
@@ -160,7 +160,7 @@ const Contact = () => {
             <a
               href="mailto:dineshkumarmannibrundha@gmail.com"
               onClick={() => trackEvent("contact_direct_email_clicked", { source: "contact_cta_bar" })}
-              className="px-6 py-3 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold text-sm shadow-lg hover:shadow-blue-500/25 transition-all flex items-center gap-2 transform hover:-translate-y-0.5"
+              className="px-6 py-3 rounded-full bg-gradient-to-r from-pine-600 to-clay-600 hover:from-pine-700 hover:to-clay-700 text-white font-bold text-sm shadow-lg hover:shadow-pine-500/25 transition-all flex items-center gap-2 transform hover:-translate-y-0.5"
             >
               <FaEnvelope /> Email Me Directly
             </a>
@@ -168,9 +168,9 @@ const Contact = () => {
               href="/DineshKumar-FSD-Resume.pdf"
               download="DineshKumar-FSD-Resume.pdf"
               onClick={() => trackEvent("resume_action", { action: "download", source: "contact_cta_bar" })}
-              className="px-6 py-3 rounded-full bg-white dark:bg-white/10 hover:bg-slate-100 dark:hover:bg-white/20 text-slate-800 dark:text-white font-bold text-sm border border-slate-300 dark:border-white/20 transition-all flex items-center gap-2"
+              className="px-6 py-3 rounded-full bg-white dark:bg-white/10 hover:bg-paper-100 dark:hover:bg-white/20 text-paper-800 dark:text-white font-bold text-sm border border-paper-300 dark:border-white/20 transition-all flex items-center gap-2"
             >
-              <FaFileAlt className="text-blue-500 dark:text-blue-400" /> Resume
+              <FaFileAlt className="text-pine-500 dark:text-pine-400" /> Resume
             </a>
           </div>
         </motion.div>
@@ -187,9 +187,9 @@ const Contact = () => {
             transition={{ duration: 0.6 }}
           >
             {/* Open To Block - Matches LinkedIn Positioning */}
-            <div className="bg-white/70 dark:bg-gray-900/40 backdrop-blur-md p-7 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-lg">
+            <div className="bg-white/70 dark:bg-paper-900/40 backdrop-blur-md p-7 rounded-3xl border border-paper-200/80 dark:border-white/10 shadow-lg">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                <h3 className="text-lg font-bold text-paper-900 dark:text-white flex items-center gap-2.5">
                   <span className="relative flex h-3 w-3">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
@@ -201,38 +201,38 @@ const Contact = () => {
                 </span>
               </div>
               
-              <ul className="space-y-3 text-slate-700 dark:text-gray-200 text-sm font-medium">
-                <li className="flex items-start gap-2.5 p-2 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/50 dark:border-white/5">
-                  <span className="text-blue-500 font-bold mt-0.5">✔</span>
+              <ul className="space-y-3 text-paper-700 dark:text-paper-200 text-sm font-medium">
+                <li className="flex items-start gap-2.5 p-2 rounded-xl bg-paper-50 dark:bg-white/[0.02] border border-paper-200/50 dark:border-white/5">
+                  <span className="text-pine-500 font-bold mt-0.5">✔</span>
                   <div>
-                    <span className="font-bold text-slate-900 dark:text-white">Full Stack Developer</span>
-                    <p className="text-xs text-slate-500 dark:text-gray-400">React.js, Node.js, TypeScript, REST API, System Architecture</p>
+                    <span className="font-bold text-paper-900 dark:text-white">Full Stack Developer</span>
+                    <p className="text-xs text-paper-500 dark:text-paper-400">React.js, Node.js, TypeScript, REST API, System Architecture</p>
                   </div>
                 </li>
-                <li className="flex items-start gap-2.5 p-2 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/50 dark:border-white/5">
-                  <span className="text-purple-500 font-bold mt-0.5">✔</span>
+                <li className="flex items-start gap-2.5 p-2 rounded-xl bg-paper-50 dark:bg-white/[0.02] border border-paper-200/50 dark:border-white/5">
+                  <span className="text-clay-500 font-bold mt-0.5">✔</span>
                   <div>
-                    <span className="font-bold text-slate-900 dark:text-white">React + Node.js</span>
-                    <p className="text-xs text-slate-500 dark:text-gray-400">Complex State, Redux Toolkit, Express.js, Microservices</p>
+                    <span className="font-bold text-paper-900 dark:text-white">React + Node.js</span>
+                    <p className="text-xs text-paper-500 dark:text-paper-400">Complex State, Redux Toolkit, Express.js, Microservices</p>
                   </div>
                 </li>
-                <li className="flex items-start gap-2.5 p-2 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/50 dark:border-white/5">
-                  <span className="text-indigo-500 font-bold mt-0.5">✔</span>
+                <li className="flex items-start gap-2.5 p-2 rounded-xl bg-paper-50 dark:bg-white/[0.02] border border-paper-200/50 dark:border-white/5">
+                  <span className="text-pine-500 font-bold mt-0.5">✔</span>
                   <div>
-                    <span className="font-bold text-slate-900 dark:text-white">MERN Developer</span>
-                    <p className="text-xs text-slate-500 dark:text-gray-400">MongoDB, Redis, BullMQ, Authentication & RBAC</p>
+                    <span className="font-bold text-paper-900 dark:text-white">MERN Developer</span>
+                    <p className="text-xs text-paper-500 dark:text-paper-400">MongoDB, Redis, BullMQ, Authentication & RBAC</p>
                   </div>
                 </li>
-                <li className="flex items-start gap-2.5 p-2 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/50 dark:border-white/5">
-                  <span className="text-cyan-500 font-bold mt-0.5">✔</span>
+                <li className="flex items-start gap-2.5 p-2 rounded-xl bg-paper-50 dark:bg-white/[0.02] border border-paper-200/50 dark:border-white/5">
+                  <span className="text-pine-500 font-bold mt-0.5">✔</span>
                   <div>
-                    <span className="font-bold text-slate-900 dark:text-white">AI Full Stack Engineer</span>
-                    <p className="text-xs text-slate-500 dark:text-gray-400">RAG, Gemini, LangChain, Vector Databases, Multi-Agent Systems</p>
+                    <span className="font-bold text-paper-900 dark:text-white">AI Full Stack Engineer</span>
+                    <p className="text-xs text-paper-500 dark:text-paper-400">RAG, Gemini, LangChain, Vector Databases, Multi-Agent Systems</p>
                   </div>
                 </li>
               </ul>
 
-              <div className="mt-5 pt-4 border-t border-slate-200/60 dark:border-white/10 flex items-center justify-between text-xs text-slate-500 dark:text-gray-400">
+              <div className="mt-5 pt-4 border-t border-paper-200/60 dark:border-white/10 flex items-center justify-between text-xs text-paper-500 dark:text-paper-400">
                 <span className="flex items-center gap-1.5 font-medium">
                   <FaMapMarkerAlt className="text-rose-500" /> Chennai, India
                 </span>
@@ -248,14 +248,14 @@ const Contact = () => {
                   label: "LinkedIn Profile", 
                   detail: "dinesh-kumar-mannibrundha", 
                   url: "https://www.linkedin.com/in/dinesh-kumar-mannibrundha13393/", 
-                  color: "text-blue-600 dark:text-blue-400" 
+                  color: "text-pine-600 dark:text-pine-400"
                 },
                 { 
                   icon: <FaGithub />, 
                   label: "GitHub Repositories", 
                   detail: "dineshkumar-mb", 
                   url: "https://github.com/dineshkumar-mb", 
-                  color: "text-slate-900 dark:text-white" 
+                  color: "text-paper-900 dark:text-white"
                 },
                 { 
                   icon: <FaEnvelope />, 
@@ -286,13 +286,13 @@ const Contact = () => {
                       trackEvent("outbound_click", { platform: link.label, source: "contact_card", url: link.url });
                     }
                   }}
-                  className="flex flex-col p-4 bg-white/60 dark:bg-gray-900/30 backdrop-blur-md rounded-2xl border border-slate-200/70 dark:border-white/10 shadow-sm hover:shadow-md hover:border-blue-500/40 hover:-translate-y-1 transition-all duration-300 group"
+                  className="flex flex-col p-4 bg-white/60 dark:bg-paper-900/30 backdrop-blur-md rounded-2xl border border-paper-200/70 dark:border-white/10 shadow-sm hover:shadow-md hover:border-pine-500/40 hover:-translate-y-1 transition-all duration-300 group"
                 >
                   <div className="flex items-center gap-3 mb-1.5">
                     <span className={`text-xl ${link.color} group-hover:scale-110 transition-transform`}>{link.icon}</span>
-                    <span className="text-xs font-bold text-slate-800 dark:text-white">{link.label}</span>
+                    <span className="text-xs font-bold text-paper-800 dark:text-white">{link.label}</span>
                   </div>
-                  <span className="text-[11px] text-slate-500 dark:text-gray-400 truncate">{link.detail}</span>
+                  <span className="text-[11px] text-paper-500 dark:text-paper-400 truncate">{link.detail}</span>
                 </a>
               ))}
             </div>
@@ -300,7 +300,7 @@ const Contact = () => {
 
           {/* Right Column: Direct Message Form (Item 35) */}
           <motion.div
-            className="flex-1 bg-white/70 dark:bg-gray-900/40 backdrop-blur-md p-8 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-lg relative overflow-hidden"
+            className="flex-1 bg-white/70 dark:bg-paper-900/40 backdrop-blur-md p-8 rounded-3xl border border-paper-200/80 dark:border-white/10 shadow-lg relative overflow-hidden"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -311,15 +311,15 @@ const Contact = () => {
                 <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 flex items-center justify-center text-3xl mb-4 shadow-inner">
                   ✓
                 </div>
-                <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-2">
+                <h3 className="text-2xl font-black text-paper-900 dark:text-white mb-2">
                   Message Sent Successfully!
                 </h3>
-                <p className="text-slate-600 dark:text-gray-300 text-sm max-w-sm mb-6 leading-relaxed">
+                <p className="text-paper-600 dark:text-paper-300 text-sm max-w-sm mb-6 leading-relaxed">
                   Message sent successfully. I'll get back to you soon.
                 </p>
                 <button
                   type="button"
-                  className="px-6 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold shadow-md hover:opacity-90 transition"
+                  className="px-6 py-2.5 rounded-full bg-paper-900 dark:bg-white text-white dark:text-paper-900 text-sm font-bold shadow-md hover:opacity-90 transition"
                   onClick={() => setIsSent(false)}
                 >
                   Send Another Message
@@ -328,10 +328,10 @@ const Contact = () => {
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-4">
                 <div className="mb-2">
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                  <h3 className="text-xl font-bold text-paper-900 dark:text-white">
                     Send a Message
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-gray-400 mt-0.5">
+                  <p className="text-xs text-paper-500 dark:text-paper-400 mt-0.5">
                     Feel free to reach out regarding interviews, opportunities, or technical inquiries.
                   </p>
                 </div>
@@ -350,7 +350,7 @@ const Contact = () => {
 
                 {/* Name Field */}
                 <div>
-                  <label htmlFor="contact-name" className="block text-xs font-bold text-slate-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
+                  <label htmlFor="contact-name" className="block text-xs font-bold text-paper-700 dark:text-paper-300 uppercase tracking-wider mb-1.5">
                     Your Name <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -364,9 +364,9 @@ const Contact = () => {
                     placeholder="e.g. Sarah Jenkins"
                     value={formData.name}
                     onChange={handleChange}
-                    className={`w-full p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border ${
-                      fieldErrors.name ? "border-rose-500 focus-visible:ring-rose-500/40" : "border-slate-200 dark:border-white/10 focus-visible:ring-blue-500/40"
-                    } focus-visible:outline-none focus-visible:ring-2 text-slate-900 dark:text-white transition placeholder:text-slate-400 dark:placeholder:text-gray-500 text-sm`}
+                    className={`w-full p-3.5 rounded-xl bg-paper-50 dark:bg-white/[0.04] border ${
+                      fieldErrors.name ? "border-rose-500 focus-visible:ring-rose-500/40" : "border-paper-200 dark:border-white/10 focus-visible:ring-pine-500/40"
+                    } focus-visible:outline-none focus-visible:ring-2 text-paper-900 dark:text-white transition placeholder:text-paper-400 dark:placeholder:text-paper-500 text-sm`}
                   />
                   {fieldErrors.name && (
                     <p className="text-rose-500 text-xs mt-1 font-medium">{fieldErrors.name}</p>
@@ -375,7 +375,7 @@ const Contact = () => {
 
                 {/* Email Field */}
                 <div>
-                  <label htmlFor="contact-email" className="block text-xs font-bold text-slate-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
+                  <label htmlFor="contact-email" className="block text-xs font-bold text-paper-700 dark:text-paper-300 uppercase tracking-wider mb-1.5">
                     Your Email <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -390,9 +390,9 @@ const Contact = () => {
                     placeholder="e.g. sarah@company.com"
                     value={formData.email}
                     onChange={handleChange}
-                    className={`w-full p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border ${
-                      fieldErrors.email ? "border-rose-500 focus-visible:ring-rose-500/40" : "border-slate-200 dark:border-white/10 focus-visible:ring-blue-500/40"
-                    } focus-visible:outline-none focus-visible:ring-2 text-slate-900 dark:text-white transition placeholder:text-slate-400 dark:placeholder:text-gray-500 text-sm`}
+                    className={`w-full p-3.5 rounded-xl bg-paper-50 dark:bg-white/[0.04] border ${
+                      fieldErrors.email ? "border-rose-500 focus-visible:ring-rose-500/40" : "border-paper-200 dark:border-white/10 focus-visible:ring-pine-500/40"
+                    } focus-visible:outline-none focus-visible:ring-2 text-paper-900 dark:text-white transition placeholder:text-paper-400 dark:placeholder:text-paper-500 text-sm`}
                   />
                   {fieldErrors.email && (
                     <p className="text-rose-500 text-xs mt-1 font-medium">{fieldErrors.email}</p>
@@ -401,7 +401,7 @@ const Contact = () => {
 
                 {/* Message Field */}
                 <div>
-                  <label htmlFor="contact-message" className="block text-xs font-bold text-slate-700 dark:text-gray-300 uppercase tracking-wider mb-1.5">
+                  <label htmlFor="contact-message" className="block text-xs font-bold text-paper-700 dark:text-paper-300 uppercase tracking-wider mb-1.5">
                     Message <span className="text-rose-500">*</span>
                   </label>
                   <textarea
@@ -414,9 +414,9 @@ const Contact = () => {
                     value={formData.message}
                     onChange={handleChange}
                     rows="4"
-                    className={`w-full p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border ${
-                      fieldErrors.message ? "border-rose-500 focus-visible:ring-rose-500/40" : "border-slate-200 dark:border-white/10 focus-visible:ring-blue-500/40"
-                    } focus-visible:outline-none focus-visible:ring-2 text-slate-900 dark:text-white transition placeholder:text-slate-400 dark:placeholder:text-gray-500 text-sm resize-none`}
+                    className={`w-full p-3.5 rounded-xl bg-paper-50 dark:bg-white/[0.04] border ${
+                      fieldErrors.message ? "border-rose-500 focus-visible:ring-rose-500/40" : "border-paper-200 dark:border-white/10 focus-visible:ring-pine-500/40"
+                    } focus-visible:outline-none focus-visible:ring-2 text-paper-900 dark:text-white transition placeholder:text-paper-400 dark:placeholder:text-paper-500 text-sm resize-none`}
                   ></textarea>
                   {fieldErrors.message && (
                     <p className="text-rose-500 text-xs mt-1 font-medium">{fieldErrors.message}</p>
@@ -433,8 +433,8 @@ const Contact = () => {
                   type="submit"
                   disabled={loading}
                   aria-busy={loading}
-                  className={`w-full py-4 px-6 rounded-xl font-bold text-sm text-white shadow-lg bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 transition-all duration-300 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 ${
-                    loading ? "opacity-60 cursor-not-allowed" : "hover:shadow-blue-500/25 hover:-translate-y-0.5"
+                  className={`w-full py-4 px-6 rounded-xl font-bold text-sm text-white shadow-lg bg-gradient-to-r from-pine-600 via-pine-600 to-clay-600 hover:from-pine-700 hover:to-clay-700 transition-all duration-300 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine-500 focus-visible:ring-offset-2 ${
+                    loading ? "opacity-60 cursor-not-allowed" : "hover:shadow-pine-500/25 hover:-translate-y-0.5"
                   }`}
                 >
                   {loading && (

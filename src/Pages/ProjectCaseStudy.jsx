@@ -321,30 +321,30 @@ const ProjectCaseStudy = () => {
 
   if (!project) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 dark:bg-[#030014] text-slate-800 dark:text-white px-6">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-paper-50 dark:bg-[#191a16] text-paper-800 dark:text-white px-6">
         <h1 className="text-4xl font-bold mb-4">Project Not Found</h1>
-        <Link to="/" className="text-blue-500 hover:underline">Return to Home</Link>
+        <Link to="/" className="text-pine-500 hover:underline">Return to Home</Link>
       </div>
     );
   }
 
   return (
-    <div className="bg-slate-50 dark:bg-[#030014] text-slate-800 dark:text-white min-h-screen pt-28 pb-20 relative overflow-x-hidden">
+    <div className="bg-paper-50 dark:bg-[#191a16] text-paper-800 dark:text-white min-h-screen pt-28 pb-20 relative overflow-x-hidden">
       <SEO
         title={`${project.title} | Case Study`}
         description={project.overview}
       />
 
       {/* Background ambient glows */}
-      <div className="absolute top-0 left-0 w-full h-[400px] bg-gradient-to-b from-blue-900/10 to-transparent -z-10 pointer-events-none" />
-      <div className="absolute top-20 right-20 w-96 h-96 bg-purple-500/10 rounded-full blur-[140px] -z-10 pointer-events-none" />
+      <div className="absolute top-0 left-0 w-full h-[400px] bg-gradient-to-b from-pine-900/10 to-transparent -z-10 pointer-events-none" />
+      <div className="absolute top-20 right-20 w-96 h-96 bg-clay-500/10 rounded-full blur-[140px] -z-10 pointer-events-none" />
 
       <div className="container mx-auto px-6 lg:px-20 relative z-10 max-w-7xl">
 
         {/* Back navigation */}
         <Link
           to="/#projects"
-          className="inline-flex items-center gap-2 text-slate-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 font-bold mb-8 transition-colors text-sm focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none rounded"
+          className="inline-flex items-center gap-2 text-paper-500 dark:text-paper-400 hover:text-pine-600 dark:hover:text-pine-400 font-bold mb-8 transition-colors text-sm focus-visible:ring-2 focus-visible:ring-pine-500 focus-visible:outline-none rounded"
         >
           <FaArrowLeft aria-hidden="true" /> Back to Projects
         </Link>
@@ -359,12 +359,12 @@ const ProjectCaseStudy = () => {
           {/* Badge */}
           <div className="flex flex-wrap items-center gap-3 mb-4">
             {project.isProfessional ? (
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30 text-xs font-black tracking-wide uppercase">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pine-500/10 text-pine-600 dark:text-pine-300 border border-pine-500/30 text-xs font-black tracking-wide uppercase">
                 <FaBriefcase aria-hidden="true" className="text-xs" />
                 Professional Experience • Innotrat Labs
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-300 border border-purple-500/30 text-xs font-black tracking-wide uppercase">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-clay-500/10 text-clay-600 dark:text-clay-300 border border-clay-500/30 text-xs font-black tracking-wide uppercase">
                 <FaLayerGroup aria-hidden="true" className="text-xs" />
                 Independent Engineering
               </span>
@@ -378,11 +378,11 @@ const ProjectCaseStudy = () => {
             )}
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black bg-gradient-to-r from-slate-900 to-blue-700 dark:from-white dark:to-blue-400 text-transparent bg-clip-text mb-5 leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black bg-gradient-to-r from-paper-900 to-pine-700 dark:from-white dark:to-pine-400 text-transparent bg-clip-text mb-5 leading-tight">
             {project.title}
           </h1>
 
-          <p className="text-base sm:text-lg md:text-xl text-slate-600 dark:text-gray-300 max-w-4xl leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-paper-600 dark:text-paper-300 max-w-4xl leading-relaxed">
             {project.overview}
           </p>
 
@@ -394,13 +394,13 @@ const ProjectCaseStudy = () => {
               rel="noreferrer"
               onClick={() => trackEvent("project_live_demo_clicked", { project_id: id, project_title: project.title, source: "case_study" })}
               aria-label={`Open live demo for ${project.title} in a new tab`}
-              className="px-7 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full shadow-lg shadow-blue-500/25 transition-transform hover:scale-105 flex items-center gap-2 text-sm focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+              className="px-7 py-3 bg-pine-600 hover:bg-pine-700 text-white font-bold rounded-full shadow-lg shadow-pine-500/25 transition-transform hover:scale-105 flex items-center gap-2 text-sm focus-visible:ring-2 focus-visible:ring-pine-500 focus-visible:outline-none"
             >
               <FaExternalLinkAlt aria-hidden="true" /> Live Demo
             </a>
 
             {project.isPrivate ? (
-              <span className="px-6 py-3 bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-gray-300 font-bold rounded-full border border-slate-200 dark:border-white/10 flex items-center gap-2 text-sm">
+              <span className="px-6 py-3 bg-paper-100 dark:bg-white/5 text-paper-600 dark:text-paper-300 font-bold rounded-full border border-paper-200 dark:border-white/10 flex items-center gap-2 text-sm">
                 <FaLock aria-hidden="true" className="text-xs" /> Private Enterprise Project (Innotrat Labs)
               </span>
             ) : project.github ? (
@@ -410,7 +410,7 @@ const ProjectCaseStudy = () => {
                 rel="noreferrer"
                 onClick={() => trackEvent("project_github_clicked", { project_id: id, project_title: project.title, source: "case_study" })}
                 aria-label={`View source code for ${project.title} on GitHub in a new tab`}
-                className="px-7 py-3 bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 text-slate-800 dark:text-white font-bold rounded-full shadow-md transition-transform hover:scale-105 flex items-center gap-2 border border-slate-300 dark:border-white/10 text-sm focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+                className="px-7 py-3 bg-paper-100 dark:bg-white/10 hover:bg-paper-200 dark:hover:bg-white/20 text-paper-800 dark:text-white font-bold rounded-full shadow-md transition-transform hover:scale-105 flex items-center gap-2 border border-paper-300 dark:border-white/10 text-sm focus-visible:ring-2 focus-visible:ring-pine-500 focus-visible:outline-none"
               >
                 <FaGithub aria-hidden="true" /> Source Code
               </a>
@@ -420,7 +420,7 @@ const ProjectCaseStudy = () => {
               <Link
                 to={`/blog/${project.articleSlug}`}
                 onClick={() => trackEvent("blog_article_clicked", { slug: project.articleSlug, source: "case_study", project_id: id })}
-                className="px-7 py-3 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-bold rounded-full shadow-lg shadow-purple-500/25 transition-transform hover:scale-105 flex items-center gap-2 text-sm focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:outline-none"
+                className="px-7 py-3 bg-gradient-to-r from-clay-600 to-pine-600 hover:from-clay-700 hover:to-pine-700 text-white font-bold rounded-full shadow-lg shadow-clay-500/25 transition-transform hover:scale-105 flex items-center gap-2 text-sm focus-visible:ring-2 focus-visible:ring-clay-500 focus-visible:outline-none"
               >
                 <FaBook aria-hidden="true" /> Read Architecture Article
               </Link>
@@ -440,10 +440,10 @@ const ProjectCaseStudy = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-2">
+              <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-pine-600 dark:text-pine-400 mb-2">
                 <span>01 & 02</span> • Problem & Solution
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold mb-6 text-slate-800 dark:text-white border-b border-slate-200 dark:border-white/10 pb-3">
+              <h2 className="text-2xl sm:text-3xl font-extrabold mb-6 text-paper-800 dark:text-white border-b border-paper-200 dark:border-white/10 pb-3">
                 The Challenge & Architectural Solution
               </h2>
               <div className="grid md:grid-cols-2 gap-6">
@@ -451,13 +451,13 @@ const ProjectCaseStudy = () => {
                   <h3 className="text-lg font-bold text-red-600 dark:text-red-400 mb-2 flex items-center gap-2">
                     <FaExclamationTriangle className="text-sm" /> 01 — The Problem
                   </h3>
-                  <p className="text-slate-700 dark:text-gray-300 text-sm leading-relaxed">{project.problem}</p>
+                  <p className="text-paper-700 dark:text-paper-300 text-sm leading-relaxed">{project.problem}</p>
                 </div>
                 <div className="bg-emerald-500/5 dark:bg-emerald-900/10 p-6 rounded-2xl border border-emerald-500/20">
                   <h3 className="text-lg font-bold text-emerald-600 dark:text-emerald-400 mb-2 flex items-center gap-2">
                     <FaCheckCircle className="text-sm" /> 02 — The Solution
                   </h3>
-                  <p className="text-slate-700 dark:text-gray-300 text-sm leading-relaxed">{project.solution}</p>
+                  <p className="text-paper-700 dark:text-paper-300 text-sm leading-relaxed">{project.solution}</p>
                 </div>
               </div>
             </motion.section>
@@ -468,19 +468,19 @@ const ProjectCaseStudy = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-2">
+              <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-pine-600 dark:text-pine-400 mb-2">
                 <span>03</span> • System Architecture
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold mb-6 text-slate-800 dark:text-white border-b border-slate-200 dark:border-white/10 pb-3">
+              <h2 className="text-2xl sm:text-3xl font-extrabold mb-6 text-paper-800 dark:text-white border-b border-paper-200 dark:border-white/10 pb-3">
                 Architecture & Data Flow
               </h2>
-              <div className="bg-white/80 dark:bg-gray-900/40 rounded-3xl p-4 sm:p-6 border border-slate-200/80 dark:border-white/10 shadow-lg flex flex-col gap-6">
+              <div className="bg-white/80 dark:bg-paper-900/40 rounded-3xl p-4 sm:p-6 border border-paper-200/80 dark:border-white/10 shadow-lg flex flex-col gap-6">
 
                 {project.nodes && project.edges && (
                   <div className="p-2">
-                    <h3 className="text-base font-bold text-center text-slate-700 dark:text-gray-300 mb-3">Interactive Component Architecture</h3>
+                    <h3 className="text-base font-bold text-center text-paper-700 dark:text-paper-300 mb-3">Interactive Component Architecture</h3>
                     <ArchitectureDiagram initialNodes={project.nodes} initialEdges={project.edges} />
-                    <p className="text-center text-xs text-slate-500 dark:text-gray-400 mt-3">
+                    <p className="text-center text-xs text-paper-500 dark:text-paper-400 mt-3">
                       Drag to move, scroll to zoom.
                     </p>
                   </div>
@@ -488,9 +488,9 @@ const ProjectCaseStudy = () => {
 
                 {project.architectureImg && (
                   <div className="p-2">
-                    {project.nodes && project.edges && <hr className="border-slate-200 dark:border-white/10 mb-6 mx-6" />}
-                    <h3 className="text-base font-bold text-center text-slate-700 dark:text-gray-300 mb-3">Static System Overview</h3>
-                    <img src={project.architectureImg} alt="Architecture Diagram" className="w-full rounded-2xl shadow-md border border-slate-200/60 dark:border-white/10" />
+                    {project.nodes && project.edges && <hr className="border-paper-200 dark:border-white/10 mb-6 mx-6" />}
+                    <h3 className="text-base font-bold text-center text-paper-700 dark:text-paper-300 mb-3">Static System Overview</h3>
+                    <img src={project.architectureImg} alt="Architecture Diagram" className="w-full rounded-2xl shadow-md border border-paper-200/60 dark:border-white/10" />
                   </div>
                 )}
 
@@ -504,20 +504,20 @@ const ProjectCaseStudy = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
               >
-                <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-2">
+                <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-pine-600 dark:text-pine-400 mb-2">
                   <span>04</span> • Engineering Judgment
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold mb-6 text-slate-800 dark:text-white border-b border-slate-200 dark:border-white/10 pb-3">
+                <h2 className="text-2xl sm:text-3xl font-extrabold mb-6 text-paper-800 dark:text-white border-b border-paper-200 dark:border-white/10 pb-3">
                   Key Engineering Decisions
                 </h2>
                 <div className="space-y-4">
                   {project.engineeringDecisions.map((item, idx) => (
-                    <div key={idx} className="bg-white/80 dark:bg-gray-900/40 p-5 rounded-2xl border border-slate-200/80 dark:border-white/10">
-                      <h3 className="text-base font-bold text-blue-600 dark:text-cyan-400 mb-1.5 flex items-center gap-2">
+                    <div key={idx} className="bg-white/80 dark:bg-paper-900/40 p-5 rounded-2xl border border-paper-200/80 dark:border-white/10">
+                      <h3 className="text-base font-bold text-pine-600 dark:text-pine-400 mb-1.5 flex items-center gap-2">
                         <FaLightbulb aria-hidden="true" className="text-amber-500 text-sm" />
                         {item.decision}
                       </h3>
-                      <p className="text-slate-600 dark:text-gray-300 text-sm leading-relaxed">
+                      <p className="text-paper-600 dark:text-paper-300 text-sm leading-relaxed">
                         {item.reason}
                       </p>
                     </div>
@@ -532,17 +532,17 @@ const ProjectCaseStudy = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-2">
+              <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-pine-600 dark:text-pine-400 mb-2">
                 <span>05</span> • Technical Ownership
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold mb-6 text-slate-800 dark:text-white border-b border-slate-200 dark:border-white/10 pb-3">
+              <h2 className="text-2xl sm:text-3xl font-extrabold mb-6 text-paper-800 dark:text-white border-b border-paper-200 dark:border-white/10 pb-3">
                 Implementation & My Contribution
               </h2>
 
               {project.myContribution && (
-                <div className="bg-blue-500/5 dark:bg-blue-500/10 p-6 rounded-2xl border border-blue-500/20 mb-6">
-                  <h3 className="text-base font-bold text-blue-700 dark:text-blue-300 mb-2">My Direct Role:</h3>
-                  <p className="text-slate-700 dark:text-gray-200 text-sm md:text-base leading-relaxed">
+                <div className="bg-pine-500/5 dark:bg-pine-500/10 p-6 rounded-2xl border border-pine-500/20 mb-6">
+                  <h3 className="text-base font-bold text-pine-700 dark:text-pine-300 mb-2">My Direct Role:</h3>
+                  <p className="text-paper-700 dark:text-paper-200 text-sm md:text-base leading-relaxed">
                     {project.myContribution}
                   </p>
                 </div>
@@ -552,10 +552,10 @@ const ProjectCaseStudy = () => {
                 <ul className="space-y-3.5">
                   {project.implementation.map((item, idx) => (
                     <li key={idx} className="flex gap-3.5 items-start">
-                      <span className="flex-shrink-0 w-7 h-7 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-black text-xs flex items-center justify-center border border-blue-200 dark:border-blue-700/50 mt-0.5">
+                      <span className="flex-shrink-0 w-7 h-7 rounded-full bg-pine-100 dark:bg-pine-900/30 text-pine-600 dark:text-pine-400 font-black text-xs flex items-center justify-center border border-pine-200 dark:border-pine-700/50 mt-0.5">
                         {idx + 1}
                       </span>
-                      <p className="text-slate-700 dark:text-gray-300 leading-relaxed text-sm">{item}</p>
+                      <p className="text-paper-700 dark:text-paper-300 leading-relaxed text-sm">{item}</p>
                     </li>
                   ))}
                 </ul>
@@ -568,22 +568,22 @@ const ProjectCaseStudy = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-2">
+              <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-pine-600 dark:text-pine-400 mb-2">
                 <span>06 & 07</span> • Trade-offs & Debugging
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold mb-6 text-slate-800 dark:text-white border-b border-slate-200 dark:border-white/10 pb-3">
+              <h2 className="text-2xl sm:text-3xl font-extrabold mb-6 text-paper-800 dark:text-white border-b border-paper-200 dark:border-white/10 pb-3">
                 Challenges Overcome & Architectural Trade-offs
               </h2>
 
               <div className="space-y-6">
                 {project.challenges && (
-                  <div className="bg-white/80 dark:bg-gray-900/40 p-6 rounded-2xl border border-slate-200/80 dark:border-white/10">
-                    <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-3 flex items-center gap-2">
+                  <div className="bg-white/80 dark:bg-paper-900/40 p-6 rounded-2xl border border-paper-200/80 dark:border-white/10">
+                    <h3 className="text-lg font-bold text-paper-800 dark:text-white mb-3 flex items-center gap-2">
                       <span aria-hidden="true" className="text-amber-500">⚡</span> 06 — Engineering Challenges
                     </h3>
                     <ul className="space-y-2.5">
                       {project.challenges.map((c, i) => (
-                        <li key={i} className="text-sm text-slate-600 dark:text-gray-300 leading-relaxed pl-3 border-l-2 border-amber-500/40">
+                        <li key={i} className="text-sm text-paper-600 dark:text-paper-300 leading-relaxed pl-3 border-l-2 border-amber-500/40">
                           {c}
                         </li>
                       ))}
@@ -592,13 +592,13 @@ const ProjectCaseStudy = () => {
                 )}
 
                 {project.tradeoffs && (
-                  <div className="bg-white/80 dark:bg-gray-900/40 p-6 rounded-2xl border border-slate-200/80 dark:border-white/10">
-                    <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-3 flex items-center gap-2">
-                      <FaBalanceScale aria-hidden="true" className="text-purple-500 text-sm" /> 07 — Architectural Trade-offs
+                  <div className="bg-white/80 dark:bg-paper-900/40 p-6 rounded-2xl border border-paper-200/80 dark:border-white/10">
+                    <h3 className="text-lg font-bold text-paper-800 dark:text-white mb-3 flex items-center gap-2">
+                      <FaBalanceScale aria-hidden="true" className="text-clay-500 text-sm" /> 07 — Architectural Trade-offs
                     </h3>
                     <ul className="space-y-2.5">
                       {project.tradeoffs.map((t, i) => (
-                        <li key={i} className="text-sm text-slate-600 dark:text-gray-300 leading-relaxed pl-3 border-l-2 border-purple-500/40">
+                        <li key={i} className="text-sm text-paper-600 dark:text-paper-300 leading-relaxed pl-3 border-l-2 border-clay-500/40">
                           {t}
                         </li>
                       ))}
@@ -614,24 +614,24 @@ const ProjectCaseStudy = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-2">
+              <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-pine-600 dark:text-pine-400 mb-2">
                 <span>08</span> • Measurable Outcome
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold mb-6 text-slate-800 dark:text-white border-b border-slate-200 dark:border-white/10 pb-3">
+              <h2 className="text-2xl sm:text-3xl font-extrabold mb-6 text-paper-800 dark:text-white border-b border-paper-200 dark:border-white/10 pb-3">
                 Results & Roadmap
               </h2>
-              <div className="bg-white/80 dark:bg-gray-900/40 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-md">
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+              <div className="bg-white/80 dark:bg-paper-900/40 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-paper-200/80 dark:border-white/10 shadow-md">
+                <h3 className="text-lg font-bold text-paper-900 dark:text-white mb-2 flex items-center gap-2">
                   <FaChartLine className="text-emerald-500" /> Measured Impact
                 </h3>
-                <p className="text-slate-700 dark:text-gray-300 text-sm md:text-base mb-6 leading-relaxed">
+                <p className="text-paper-700 dark:text-paper-300 text-sm md:text-base mb-6 leading-relaxed">
                   {project.results}
                 </p>
 
                 {project.future && (
                   <>
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Future Roadmap</h3>
-                    <p className="text-slate-700 dark:text-gray-300 text-sm md:text-base leading-relaxed">
+                    <h3 className="text-lg font-bold text-paper-900 dark:text-white mb-2">Future Roadmap</h3>
+                    <p className="text-paper-700 dark:text-paper-300 text-sm md:text-base leading-relaxed">
                       {project.future}
                     </p>
                   </>
@@ -644,33 +644,33 @@ const ProjectCaseStudy = () => {
           {/* Sidebar (Right 4 cols) */}
           <div className="lg:col-span-4 space-y-6">
             <motion.div
-              className="bg-white/80 dark:bg-gray-900/60 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-white/10 sticky top-28 shadow-lg"
+              className="bg-white/80 dark:bg-paper-900/60 rounded-3xl p-6 sm:p-8 border border-paper-200/80 dark:border-white/10 sticky top-28 shadow-lg"
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
               {/* 09 — Tech Stack */}
-              <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-2">
+              <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-wider text-pine-600 dark:text-pine-400 mb-2">
                 <span>09</span> • Technologies
               </div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-5">
+              <h3 className="text-xl font-bold text-paper-900 dark:text-white mb-5">
                 Tech Stack
               </h3>
               <div className="flex flex-wrap gap-2 mb-8">
                 {project.tech.map((t, idx) => (
-                  <span key={idx} className="px-3 py-1.5 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-gray-300 font-semibold rounded-xl shadow-sm text-xs">
+                  <span key={idx} className="px-3 py-1.5 bg-paper-100 dark:bg-white/5 border border-paper-200 dark:border-white/10 text-paper-700 dark:text-paper-300 font-semibold rounded-xl shadow-sm text-xs">
                     #{t}
                   </span>
                 ))}
               </div>
 
-              <hr className="my-6 border-slate-200 dark:border-white/10" />
+              <hr className="my-6 border-paper-200 dark:border-white/10" />
 
               {/* 10 — Repository & Access */}
-              <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-2">
+              <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-wider text-pine-600 dark:text-pine-400 mb-2">
                 <span>10</span> • Repository Access
               </div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
+              <h3 className="text-xl font-bold text-paper-900 dark:text-white mb-4">
                 Source & Deployment
               </h3>
 
@@ -688,7 +688,7 @@ const ProjectCaseStudy = () => {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`View GitHub repository for ${project.title} (opens in new tab)`}
-                    className="w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-xs flex items-center justify-center gap-2 shadow-md hover:scale-102 transition-transform focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+                    className="w-full py-3 px-4 rounded-xl bg-paper-900 dark:bg-white text-white dark:text-paper-900 font-bold text-xs flex items-center justify-center gap-2 shadow-md hover:scale-102 transition-transform focus-visible:ring-2 focus-visible:ring-pine-500 focus-visible:outline-none"
                   >
                     <FaGithub aria-hidden="true" className="text-sm" />
                     <span>View GitHub Repository</span>
@@ -700,7 +700,7 @@ const ProjectCaseStudy = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`Visit live application for ${project.title} (opens in new tab)`}
-                  className="w-full py-3 px-4 rounded-xl bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md hover:bg-blue-700 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+                  className="w-full py-3 px-4 rounded-xl bg-pine-600 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md hover:bg-pine-700 transition-colors focus-visible:ring-2 focus-visible:ring-pine-500 focus-visible:outline-none"
                 >
                   <FaExternalLinkAlt aria-hidden="true" className="text-xs" />
                   <span>Visit Live Application</span>

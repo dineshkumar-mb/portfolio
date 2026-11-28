@@ -15,11 +15,11 @@
   }
 
   html.dark {
-    background-color: #030014;
+    background-color: #191a16;
   }
 
   html.light {
-    background-color: #f8fafc;
+    background-color: #f7f4ed;
   }
 
   /* Accessibility: Respect user motion preferences */

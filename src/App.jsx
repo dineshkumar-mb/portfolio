@@ -30,13 +30,14 @@ const BlogPost = lazy(() => import("./Pages/BlogPost.jsx"));
 const AdminAnalytics = lazy(() => import("./Pages/AdminAnalytics.jsx"));
 
 const Loader = () => (
-  <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#030014]">
-    <div className="w-16 h-16 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin"></div>
+  <div className="min-h-screen flex items-center justify-center bg-paper-50 dark:bg-[#191a16]">
+    <div className="w-16 h-16 border-4 border-pine-500/20 border-t-pine-500 rounded-full animate-spin"></div>
   </div>
 );
 
 const LANDING_SECTIONS = [
   "home",
+  "featured-projects",
   "what-i-build",
   "about",
   "experience",
@@ -60,6 +61,7 @@ const MainLanding = () => {
   return (
     <>
       <Home />
+      <FeaturedProjects />
       <WhyHireMe />
       <About />
       <Experience />
@@ -110,7 +112,7 @@ const App = () => {
     <HelmetProvider>
       <Router>
         <AnalyticsBridge />
-        <div className="bg-slate-50 dark:bg-[#030014] text-slate-800 dark:text-white bg-grid-pattern relative min-h-screen overflow-x-hidden transition-colors duration-500">
+        <div className="bg-paper-50 dark:bg-[#191a16] text-paper-800 dark:text-white bg-grid-pattern relative min-h-screen overflow-x-hidden transition-colors duration-500">
           {!isMobile && (
             <SplashCursor 
               DENSITY_DISSIPATION={15} 
@@ -124,7 +126,7 @@ const App = () => {
           
           <Suspense fallback={<Loader />}>
             <SEO 
-              title="Dinesh Kumar M B | Full Stack Developer | React, Node.js & AI"
+              title="Dinesh Kumar M B | Full-Stack & AI Engineer | React and Node.js"
               description="Full Stack Developer specializing in React.js, TypeScript, Node.js, MERN, GenAI, RAG and AI-powered applications."
             />
             <Routes>

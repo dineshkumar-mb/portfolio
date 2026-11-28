@@ -77,10 +77,10 @@
 //   };
 
 //   return (
-//     <section id="contact" className="py-20 bg-gray-900 text-white">
+//     <section id="contact" className="py-20 bg-paper-900 text-white">
 //       <div className="container mx-auto px-6 md:px-20 flex flex-col items-center">
 //         <motion.h2
-//           className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 text-transparent bg-clip-text text-center"
+//           className="text-4xl font-bold bg-gradient-to-r from-pine-400 to-clay-500 text-transparent bg-clip-text text-center"
 //           initial={{ opacity: 0, y: -20 }}
 //           animate={{ opacity: 1, y: 0 }}
 //           transition={{ duration: 1 }}
@@ -100,7 +100,7 @@
 //         {/* If you want Visme only, you can return early or hide the fallback form */}
 //         {/* Fallback / Local Contact Form */}
 //         <motion.div
-//           className="mt-10 bg-gray-800 p-8 rounded-lg shadow-lg max-w-md w-full"
+//           className="mt-10 bg-paper-800 p-8 rounded-lg shadow-lg max-w-md w-full"
 //           initial={{ opacity: 0, scale: 0.9 }}
 //           animate={{ opacity: 1, scale: 1 }}
 //           transition={{ duration: 1, delay: 0.3 }}
@@ -116,7 +116,7 @@
 //                 value={formData.name}
 //                 onChange={handleChange}
 //                 required
-//                 className="w-full p-3 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:border-blue-500 transition"
+//                 className="w-full p-3 rounded bg-paper-700 border border-paper-600 focus:outline-none focus:border-pine-500 transition"
 //               />
 
 //               <input
@@ -126,7 +126,7 @@
 //                 value={formData.email}
 //                 onChange={handleChange}
 //                 required
-//                 className="w-full p-3 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:border-blue-500 transition"
+//                 className="w-full p-3 rounded bg-paper-700 border border-paper-600 focus:outline-none focus:border-pine-500 transition"
 //               />
 
 //               <textarea
@@ -135,7 +135,7 @@
 //                 value={formData.message}
 //                 onChange={handleChange}
 //                 required
-//                 className="w-full p-3 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:border-blue-500 transition"
+//                 className="w-full p-3 rounded bg-paper-700 border border-paper-600 focus:outline-none focus:border-pine-500 transition"
 //                 rows="4"
 //               ></textarea>
 
@@ -143,7 +143,7 @@
 
 //               <motion.button
 //                 type="submit"
-//                 className="w-full px-6 py-3 bg-blue-500 rounded-lg hover:bg-blue-600 transition duration-300"
+//                 className="w-full px-6 py-3 bg-pine-500 rounded-lg hover:bg-pine-600 transition duration-300"
 //                 whileHover={{ scale: 1.05 }}
 //                 whileTap={{ scale: 0.95 }}
 //                 disabled={loading}
@@ -163,7 +163,7 @@
 
  {/* Animated Icon */}
               {/* <motion.div
-                className="absolute left-[-30px] top-2 w-8 h-8 flex items-center justify-center bg-blue-500 text-white rounded-full"
+                className="absolute left-[-30px] top-2 w-8 h-8 flex items-center justify-center bg-pine-500 text-white rounded-full"
                 whileHover={{ scale: 1.2 }}
                 animate={{ y: [0, -5, 0] }} // Bounce Effect
                 transition={{ duration: 1.5, repeat: Infinity, repeatType: "reverse" }}
@@ -171,7 +171,7 @@
                 <FaBriefcase />
               </motion.div> */}
 {/* <motion.div
-  className="absolute left-0 top-5 -translate-x-1/2 flex items-center justify-center w-8 h-8 bg-blue-500 text-white rounded-full"
+  className="absolute left-0 top-5 -translate-x-1/2 flex items-center justify-center w-8 h-8 bg-pine-500 text-white rounded-full"
   whileHover={{ scale: 1.2 }}
   animate={{ y: [0, -5, 0] }}
   transition={{ duration: 1.5, repeat: Infinity, repeatType: "reverse" }}
@@ -228,12 +228,12 @@
 
 // const Project = () => {
 //   return (
-//     <section id="projects" className="py-20 bg-gray-900 text-white">
+//     <section id="projects" className="py-20 bg-paper-900 text-white">
 //       <div className="container mx-auto px-6 md:px-20">
         
 //         {/* Section Title with Animation */}
 //         <motion.h2
-//           className="text-4xl font-bold text-center bg-gradient-to-r from-blue-400 to-purple-500 text-transparent bg-clip-text"
+//           className="text-4xl font-bold text-center bg-gradient-to-r from-pine-400 to-clay-500 text-transparent bg-clip-text"
 //           initial={{ opacity: 0, y: -20 }}
 //           animate={{ opacity: 1, y: 0 }}
 //           transition={{ duration: 1, ease: "easeInOut" }}
@@ -277,15 +277,15 @@
 //                 animate={{ opacity: 1, transition: { duration: 0.6, delay: index * 0.2 } }}
 //               >
 //                 <h3 className="text-xl font-bold">{proj.title}</h3>
-//                 <p className="text-gray-300 mt-2">{proj.tech}</p>
-//                 <p className="text-gray-400 mt-2 text-sm">{proj.description}</p>
+//                 <p className="text-paper-300 mt-2">{proj.tech}</p>
+//                 <p className="text-paper-400 mt-2 text-sm">{proj.description}</p>
 
 //                 {/* Live Demo Button */}
 //                 <a
 //   href={proj.link}
 //   target="_blank"
 //   rel="noopener noreferrer"
-//   className="mt-4 px-6 py-3 md:px-4 md:py-2 bg-blue-500 rounded-full text-white text-sm md:text-xs font-semibold shadow-md hover:bg-blue-600 transition duration-300"
+//   className="mt-4 px-6 py-3 md:px-4 md:py-2 bg-pine-500 rounded-full text-white text-sm md:text-xs font-semibold shadow-md hover:bg-pine-600 transition duration-300"
 // >
 //   Live Demo
 // </a>
@@ -322,13 +322,13 @@
 //     ];
   
 //     return (
-//       <section id="skills" className="py-10 bg-gray-800 text-center">
+//       <section id="skills" className="py-10 bg-paper-800 text-center">
 //         <h2 className="text-3xl font-bold mb-6">Skills</h2>
 //         <div className="flex flex-wrap justify-center gap-4">
 //           {skills.map((skill, index) => (
 //             <span
 //               key={index}
-//               className="bg-gray-700 px-4 py-2 rounded-full text-lg shadow-md"
+//               className="bg-paper-700 px-4 py-2 rounded-full text-lg shadow-md"
 //             >
 //               {skill}
 //             </span>

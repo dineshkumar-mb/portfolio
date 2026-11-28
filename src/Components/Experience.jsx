@@ -99,17 +99,17 @@ const Experience = () => {
   ];
 
   return (
-    <section id="experience" className="py-24 bg-transparent text-slate-800 dark:text-white relative overflow-hidden">
+    <section id="experience" className="py-24 bg-transparent text-paper-800 dark:text-white relative overflow-hidden">
       {/* Background Ambient Glows */}
-      <div className="absolute top-1/4 right-1/4 w-[450px] h-[450px] bg-cyan-500/5 rounded-full blur-[140px] -z-10 pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/4 w-[450px] h-[450px] bg-indigo-500/10 rounded-full blur-[140px] -z-10 pointer-events-none" />
+      <div className="absolute top-1/4 right-1/4 w-[450px] h-[450px] bg-pine-500/5 rounded-full blur-[140px] -z-10 pointer-events-none" />
+      <div className="absolute bottom-1/4 left-1/4 w-[450px] h-[450px] bg-pine-500/10 rounded-full blur-[140px] -z-10 pointer-events-none" />
 
       <div className="container mx-auto px-6 md:px-20 relative z-10">
 
         {/* Section Title with Accent Underline */}
         <div className="flex flex-col items-center mb-16">
           <motion.p
-            className="text-slate-500 dark:text-[#aaa6c3] uppercase tracking-wider text-sm mb-2"
+            className="text-paper-500 dark:text-[#bdb7aa] uppercase tracking-wider text-sm mb-2"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -118,7 +118,7 @@ const Experience = () => {
             My Journey
           </motion.p>
           <motion.h2
-            className="text-5xl md:text-6xl font-black text-center bg-gradient-to-r from-slate-900 via-blue-600 to-purple-600 dark:from-white dark:via-blue-400 dark:to-purple-500 text-transparent bg-clip-text"
+            className="text-5xl md:text-6xl font-black text-center bg-gradient-to-r from-paper-900 via-pine-600 to-clay-600 dark:from-white dark:via-pine-400 dark:to-clay-500 text-transparent bg-clip-text"
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -127,7 +127,7 @@ const Experience = () => {
             Professional Experience
           </motion.h2>
           <motion.div
-            className="w-24 h-1.5 bg-gradient-to-r from-cyan-500 to-indigo-600 rounded-full mt-4"
+            className="w-24 h-1.5 bg-gradient-to-r from-pine-500 to-pine-600 rounded-full mt-4"
             initial={{ width: 0 }}
             whileInView={{ width: 96 }}
             viewport={{ once: true }}
@@ -139,7 +139,7 @@ const Experience = () => {
         <div className="relative max-w-5xl mx-auto mt-20">
 
           {/* Vertical Center Line (Desktop) / Left Line (Mobile) */}
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-cyan-500 via-indigo-500 to-purple-500/20 dark:from-cyan-500 dark:via-indigo-500 dark:to-purple-500/10 -translate-x-1/2" />
+          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-pine-500 via-pine-500 to-clay-500/20 dark:from-pine-500 dark:via-pine-500 dark:to-clay-500/10 -translate-x-1/2" />
 
           {experiences.map((exp, index) => {
             const isLeft = index % 2 === 0;
@@ -157,7 +157,7 @@ const Experience = () => {
                     transition={{ duration: 2.5, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
                   >
                     <motion.div
-                      className="w-10 h-10 flex items-center justify-center bg-gradient-to-r from-cyan-500 to-indigo-600 text-white rounded-full shadow-lg shadow-cyan-500/25 border-2 border-slate-50 dark:border-[#030014]"
+                      className="w-10 h-10 flex items-center justify-center bg-gradient-to-r from-pine-500 to-pine-600 text-white rounded-full shadow-lg shadow-pine-500/25 border-2 border-paper-50 dark:border-[#191a16]"
                       whileHover={{ scale: 1.15 }}
                       viewport={{ once: true }}
                       initial={{ scale: 0.8, opacity: 0 }}
@@ -177,37 +177,37 @@ const Experience = () => {
                   viewport={{ once: true, margin: "-100px" }}
                   transition={{ duration: 0.8, ease: "easeOut" }}
                 >
-                  <div className="bg-white/70 dark:bg-gray-900/30 backdrop-blur-md border border-slate-200/60 dark:border-white/10 rounded-3xl p-6 transition-all duration-500 hover:border-cyan-500/40 hover:shadow-md dark:hover:shadow-[0_15px_30px_rgba(6,182,212,0.12)] group relative overflow-hidden flex flex-col h-full text-left">
+                  <div className="bg-white/70 dark:bg-paper-900/30 backdrop-blur-md border border-paper-200/60 dark:border-white/10 rounded-3xl p-6 transition-all duration-500 hover:border-pine-500/40 hover:shadow-md dark:hover:shadow-[0_15px_30px_rgba(6,182,212,0.12)] group relative overflow-hidden flex flex-col h-full text-left">
                     {/* Glowing effect */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/0 via-transparent to-indigo-500/0 group-hover:from-cyan-500/5 group-hover:to-indigo-500/5 transition-all duration-500 pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-br from-pine-500/0 via-transparent to-pine-500/0 group-hover:from-pine-500/5 group-hover:to-pine-500/5 transition-all duration-500 pointer-events-none" />
 
                     {/* Role & Date */}
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4 border-b border-slate-200 dark:border-white/5 pb-3">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4 border-b border-paper-200 dark:border-white/5 pb-3">
                       <div>
-                        <h3 className="text-2xl font-extrabold text-slate-800 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors duration-300">
+                        <h3 className="text-2xl font-extrabold text-paper-800 dark:text-white group-hover:text-pine-600 dark:group-hover:text-pine-400 transition-colors duration-300">
                           {exp.role}
                         </h3>
-                        <p className="text-cyan-600 dark:text-cyan-300 font-semibold text-sm mt-0.5">
+                        <p className="text-pine-600 dark:text-pine-300 font-semibold text-sm mt-0.5">
                           {exp.company}
                         </p>
                       </div>
-                      <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-gray-400 font-semibold bg-slate-100 dark:bg-white/5 px-3 py-1.5 rounded-full border border-slate-200 dark:border-white/5 w-fit self-start">
-                        <FaCalendarAlt aria-hidden="true" className="text-cyan-500 dark:text-cyan-400" />
+                      <div className="flex items-center gap-1.5 text-xs text-paper-500 dark:text-paper-400 font-semibold bg-paper-100 dark:bg-white/5 px-3 py-1.5 rounded-full border border-paper-200 dark:border-white/5 w-fit self-start">
+                        <FaCalendarAlt aria-hidden="true" className="text-pine-500 dark:text-pine-400" />
                         <span>{exp.duration}</span>
                       </div>
                     </div>
 
                     {/* Experience Details */}
-                    <div className="space-y-4 mb-6 flex-1 text-slate-600 dark:text-gray-300 text-sm leading-relaxed">
+                    <div className="space-y-4 mb-6 flex-1 text-paper-600 dark:text-paper-300 text-sm leading-relaxed">
                       {/* Top-level Responsibilities support */}
                       {exp.Responsibilities && (
                         <div>
-                          <span className="font-bold text-slate-800 dark:text-white mr-1 block sm:inline">Responsibilities:</span>
+                          <span className="font-bold text-paper-800 dark:text-white mr-1 block sm:inline">Responsibilities:</span>
                           {Array.isArray(exp.Responsibilities) ? (
                             <ul className="space-y-2 mt-2">
                               {exp.Responsibilities.map((item, rIdx) => (
                                 <li key={rIdx} className="flex items-start gap-2.5">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-2 shrink-0 shadow-sm shadow-cyan-500/50" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-pine-500 mt-2 shrink-0 shadow-sm shadow-pine-500/50" />
                                   <span className="flex-1">{item}</span>
                                 </li>
                               ))}
@@ -223,7 +223,7 @@ const Experience = () => {
                         <ul className="space-y-2">
                           {exp.bullets.map((bullet, bIdx) => (
                             <li key={bIdx} className="flex items-start gap-2.5">
-                              <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-2 shrink-0 shadow-sm shadow-cyan-500/50" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-pine-500 mt-2 shrink-0 shadow-sm shadow-pine-500/50" />
                               <span className="flex-1">{bullet}</span>
                             </li>
                           ))}
@@ -234,12 +234,12 @@ const Experience = () => {
                       {exp.sections &&
                         Object.entries(exp.sections).map(([title, content], sIdx) => (
                           <div key={sIdx}>
-                            <span className="font-bold text-slate-800 dark:text-white mr-1 block sm:inline">{title}:</span>
+                            <span className="font-bold text-paper-800 dark:text-white mr-1 block sm:inline">{title}:</span>
                             {Array.isArray(content) ? (
                               <ul className="space-y-2 mt-2">
                                 {content.map((item, cIdx) => (
                                   <li key={cIdx} className="flex items-start gap-2.5">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-2 shrink-0 shadow-sm shadow-cyan-500/50" />
+                                    <span className="w-1.5 h-1.5 rounded-full bg-pine-500 mt-2 shrink-0 shadow-sm shadow-pine-500/50" />
                                     <span className="flex-1">{item}</span>
                                   </li>
                                 ))}
@@ -252,11 +252,11 @@ const Experience = () => {
                     </div>
 
                     {/* Tech Badges */}
-                    <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-200 dark:border-white/5 justify-start">
+                    <div className="flex flex-wrap gap-1.5 pt-3 border-t border-paper-200 dark:border-white/5 justify-start">
                       {exp.tech.map((t, tIdx) => (
                         <span
                           key={tIdx}
-                          className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 border border-cyan-100 dark:border-cyan-500/20"
+                          className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-pine-50 dark:bg-pine-500/10 text-pine-600 dark:text-pine-300 border border-pine-100 dark:border-pine-500/20"
                         >
                           {t}
                         </span>

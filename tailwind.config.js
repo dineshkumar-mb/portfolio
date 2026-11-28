@@ -1,12 +1,27 @@
 /** @type {import('tailwindcss').Config} */
-
-  export default {
-    darkMode: 'class',
-    content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
-    theme: {
-      extend: {},
+export default {
+  darkMode: 'class',
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        paper: {
+          50: '#f7f4ed', 100: '#efeae0', 200: '#dfd9cd', 300: '#c7c0b3',
+          400: '#a8a194', 500: '#797367', 600: '#615c52', 700: '#49463e',
+          800: '#34332d', 900: '#24251f', 950: '#191a16',
+        },
+        pine: {
+          50: '#eef5ef', 100: '#daeade', 200: '#bad5c1', 300: '#98bd9f',
+          400: '#78a688', 500: '#508463', 600: '#386849', 700: '#30573f',
+          800: '#294735', 900: '#243c2e', 950: '#14271c',
+        },
+        clay: {
+          50: '#faf2ea', 100: '#f4e3d3', 200: '#e9c7ad', 300: '#dfaa89',
+          400: '#cf906e', 500: '#b47250', 600: '#965639', 700: '#804730',
+          800: '#663a29', 900: '#513124', 950: '#301c16',
+        },
+      },
     },
-    plugins: [],
-  };
- 
-
+  },
+  plugins: [],
+};

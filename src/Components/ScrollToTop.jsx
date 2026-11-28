@@ -48,7 +48,7 @@ const ScrollToTop = () => {
         whileHover={{ scale: 1.1 }}
         type="button"
         onClick={handleClick}
-        className="fixed bottom-6 right-6 z-50 p-3 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white shadow-[0_8px_30px_rgba(37,99,235,0.3)] hover:shadow-[0_8px_30px_rgba(37,99,235,0.5)] transition-all duration-300 flex items-center justify-center border border-white/10 focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 focus-visible:outline-none"
+        className="fixed bottom-6 right-6 z-50 p-3 rounded-full bg-gradient-to-tr from-pine-600 to-pine-600 text-white shadow-[0_8px_30px_rgba(37,99,235,0.3)] hover:shadow-[0_8px_30px_rgba(37,99,235,0.5)] transition-all duration-300 flex items-center justify-center border border-white/10 focus-visible:ring-2 focus-visible:ring-pine-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-paper-900 focus-visible:outline-none"
         aria-label={scrollDirection === 'up' ? "Scroll to top" : "Scroll to bottom"}
       >
         <AnimatePresence mode="wait">

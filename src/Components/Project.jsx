@@ -268,28 +268,28 @@ const Project = () => {
   });
 
   return (
-    <section id="projects" className="py-24 bg-transparent text-slate-800 dark:text-white relative overflow-hidden">
+    <section id="projects" className="py-24 bg-transparent text-paper-800 dark:text-white relative overflow-hidden">
       {/* Background Ambient Glows */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-600/5 dark:bg-blue-600/10 rounded-full blur-[140px] -z-10" />
-      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-purple-600/5 dark:bg-purple-600/10 rounded-full blur-[160px] -z-10" />
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-pine-600/5 dark:bg-pine-600/10 rounded-full blur-[140px] -z-10" />
+      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-clay-600/5 dark:bg-clay-600/10 rounded-full blur-[160px] -z-10" />
 
       <div className="container mx-auto px-6 lg:px-16 relative z-10 max-w-7xl">
 
         {/* Section Header */}
         <div className="flex flex-col items-center mb-12 text-center">
           <motion.div
-            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 mb-3 shadow-sm"
+            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-pine-500/10 text-pine-600 dark:text-pine-400 border border-pine-500/20 mb-3 shadow-sm"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <FaCode className="text-blue-500 text-xs" />
+            <FaCode className="text-pine-500 text-xs" />
             Engineering Portfolio
           </motion.div>
 
           <motion.h2
-            className="text-4xl md:text-6xl font-black bg-gradient-to-r from-slate-900 via-blue-600 to-purple-600 dark:from-white dark:via-blue-400 dark:to-purple-500 text-transparent bg-clip-text pb-3"
+            className="text-4xl md:text-6xl font-black bg-gradient-to-r from-paper-900 via-pine-600 to-clay-600 dark:from-white dark:via-pine-400 dark:to-clay-500 text-transparent bg-clip-text pb-3"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -299,7 +299,7 @@ const Project = () => {
           </motion.h2>
 
           <motion.p
-            className="text-slate-600 dark:text-gray-300 max-w-2xl text-base md:text-lg leading-relaxed mt-1"
+            className="text-paper-600 dark:text-paper-300 max-w-2xl text-base md:text-lg leading-relaxed mt-1"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
@@ -309,7 +309,7 @@ const Project = () => {
           </motion.p>
 
           <motion.div
-            className="w-24 h-1.5 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full mt-4"
+            className="w-24 h-1.5 bg-gradient-to-r from-pine-500 to-clay-600 rounded-full mt-4"
             initial={{ width: 0 }}
             whileInView={{ width: 96 }}
             viewport={{ once: true }}
@@ -326,9 +326,9 @@ const Project = () => {
                 setActiveCategory(cat);
                 trackEvent("project_filter_changed", { category: cat });
               }}
-              className={`px-5 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${activeCategory === cat
-                ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white border-transparent shadow-md shadow-blue-500/20 scale-105"
-                : "bg-white/70 dark:bg-white/5 text-slate-600 dark:text-gray-300 border-slate-200/80 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white"
+              className={`px-5 py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine-500 ${activeCategory === cat
+                ? "bg-gradient-to-r from-pine-600 to-clay-600 text-white border-transparent shadow-md shadow-pine-500/20 scale-105"
+                : "bg-white/70 dark:bg-white/5 text-paper-600 dark:text-paper-300 border-paper-200/80 dark:border-white/10 hover:bg-paper-100 dark:hover:bg-white/10 hover:text-paper-900 dark:hover:text-white"
                 }`}
             >
               {cat}
@@ -352,32 +352,32 @@ const Project = () => {
                   transition={{ duration: 0.4 }}
                   whileHover={{ y: -6 }}
                   key={proj.id}
-                  className="bg-white/80 dark:bg-gray-900/40 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 p-6 rounded-3xl flex flex-col h-full group transition-all duration-500 hover:border-blue-500/40 hover:shadow-xl dark:hover:shadow-[0_20px_50px_rgba(59,130,246,0.12)] relative overflow-hidden"
+                  className="bg-white/80 dark:bg-paper-900/40 backdrop-blur-xl border border-paper-200/80 dark:border-white/10 p-6 rounded-3xl flex flex-col h-full group transition-all duration-500 hover:border-pine-500/40 hover:shadow-xl dark:hover:shadow-[0_20px_50px_rgba(59,130,246,0.12)] relative overflow-hidden"
                 >
                   {/* Subtle inner hover glow */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-blue-500/0 via-transparent to-purple-500/0 group-hover:from-blue-500/5 group-hover:to-purple-500/5 transition-all duration-500 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-pine-500/0 via-transparent to-clay-500/0 group-hover:from-pine-500/5 group-hover:to-clay-500/5 transition-all duration-500 pointer-events-none" />
 
                   {/* Top Badges: Professional vs Independent */}
                   <div className="flex items-center justify-between gap-2 mb-4 relative z-10">
                     {proj.isProfessional ? (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30 text-[11px] font-black tracking-wide uppercase">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pine-500/10 text-pine-600 dark:text-pine-300 border border-pine-500/30 text-[11px] font-black tracking-wide uppercase">
                         <FaBriefcase className="text-xs" />
                         Professional • Innotrat Labs
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-300 border border-purple-500/30 text-[11px] font-black tracking-wide uppercase">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-clay-500/10 text-clay-600 dark:text-clay-300 border border-clay-500/30 text-[11px] font-black tracking-wide uppercase">
                         <FaCode className="text-xs" />
                         Independent Engineering
                       </span>
                     )}
 
-                    <span className="text-[11px] font-bold text-slate-500 dark:text-gray-400">
+                    <span className="text-[11px] font-bold text-paper-500 dark:text-paper-400">
                       {proj.subCategory}
                     </span>
                   </div>
 
                   {/* Image Container with Floating Visit Link */}
-                  <div className="relative w-full h-[200px] overflow-hidden rounded-2xl mb-5 border border-slate-200/60 dark:border-white/10 bg-slate-900">
+                  <div className="relative w-full h-[200px] overflow-hidden rounded-2xl mb-5 border border-paper-200/60 dark:border-white/10 bg-paper-900">
                     <img
                       src={proj.image}
                       alt={proj.title}
@@ -388,7 +388,7 @@ const Project = () => {
                     />
 
                     {/* Impact pill overlay */}
-                    <div className="absolute bottom-2 left-2 right-2 bg-slate-950/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 text-[11px] font-bold text-emerald-400 text-center truncate">
+                    <div className="absolute bottom-2 left-2 right-2 bg-paper-950/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 text-[11px] font-bold text-emerald-400 text-center truncate">
                       {proj.impact}
                     </div>
 
@@ -401,7 +401,7 @@ const Project = () => {
                         onClick={() => trackEvent("project_live_demo_clicked", { project_id: proj.id, project_title: proj.title, source: "card_image_overlay" })}
                         aria-label={`Visit live demo for ${proj.title} (opens in new tab)`}
                         title="Visit Live Application"
-                        className="w-9 h-9 rounded-full flex justify-center items-center bg-black/70 backdrop-blur-md border border-white/20 hover:bg-blue-600 text-white transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:outline-none"
+                        className="w-9 h-9 rounded-full flex justify-center items-center bg-black/70 backdrop-blur-md border border-white/20 hover:bg-pine-600 text-white transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-pine-400 focus-visible:outline-none"
                       >
                         <FaExternalLinkAlt aria-hidden="true" className="text-xs" />
                       </a>
@@ -411,44 +411,44 @@ const Project = () => {
                   {/* Project Info */}
                   <div className="flex-1 text-left flex flex-col justify-between relative z-10">
                     <div>
-                      <h3 className="text-slate-900 dark:text-white font-extrabold text-xl mb-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
+                      <h3 className="text-paper-900 dark:text-white font-extrabold text-xl mb-1 group-hover:text-pine-600 dark:group-hover:text-pine-400 transition-colors duration-300">
                         {proj.title}
                       </h3>
-                      <p className="text-xs font-semibold text-blue-600 dark:text-cyan-400 mb-3">
+                      <p className="text-xs font-semibold text-pine-600 dark:text-pine-400 mb-3">
                         {proj.subtitle}
                       </p>
-                      <p className="text-slate-600 dark:text-gray-300 text-xs sm:text-sm leading-relaxed line-clamp-3 mb-4">
+                      <p className="text-paper-600 dark:text-paper-300 text-xs sm:text-sm leading-relaxed line-clamp-3 mb-4">
                         {proj.description}
                       </p>
                     </div>
 
                     {/* My Contribution Highlight Box */}
-                    <div className="bg-slate-50/80 dark:bg-white/5 rounded-2xl p-3.5 border border-slate-200/60 dark:border-white/5 mb-4">
-                      <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-800 dark:text-white mb-1">
+                    <div className="bg-paper-50/80 dark:bg-white/5 rounded-2xl p-3.5 border border-paper-200/60 dark:border-white/5 mb-4">
+                      <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-paper-800 dark:text-white mb-1">
                         <FaCheckCircle aria-hidden="true" className="text-emerald-500 text-xs" />
                         My Contribution
                       </div>
-                      <p className="text-[12px] text-slate-600 dark:text-gray-300 leading-snug line-clamp-3">
+                      <p className="text-[12px] text-paper-600 dark:text-paper-300 leading-snug line-clamp-3">
                         {proj.contribution}
                       </p>
                     </div>
 
                     {/* Architecture flow snippet */}
                     <div className="mb-4">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-gray-500 block mb-1">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-paper-400 dark:text-paper-500 block mb-1">
                         Architecture Flow
                       </span>
-                      <p className="text-[11px] font-semibold text-slate-700 dark:text-gray-300 bg-slate-100/70 dark:bg-white/[0.03] px-2.5 py-1.5 rounded-lg border border-slate-200/50 dark:border-white/5 truncate">
+                      <p className="text-[11px] font-semibold text-paper-700 dark:text-paper-300 bg-paper-100/70 dark:bg-white/[0.03] px-2.5 py-1.5 rounded-lg border border-paper-200/50 dark:border-white/5 truncate">
                         {proj.architecture}
                       </p>
                     </div>
                   </div>
 
                   {/* Tech stack badges */}
-                  <div className="pt-3 border-t border-slate-200/80 dark:border-white/5 relative z-10">
+                  <div className="pt-3 border-t border-paper-200/80 dark:border-white/5 relative z-10">
                     <div className="flex flex-wrap gap-1.5 mb-4">
                       {proj.tech.slice(0, 4).map((t, i) => (
-                        <span key={i} className="text-[11px] font-semibold text-slate-600 dark:text-gray-300 bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md">
+                        <span key={i} className="text-[11px] font-semibold text-paper-600 dark:text-paper-300 bg-paper-100 dark:bg-white/5 px-2 py-0.5 rounded-md">
                           #{t}
                         </span>
                       ))}
@@ -459,7 +459,7 @@ const Project = () => {
                       <Link
                         to={proj.caseStudyRoute}
                         onClick={() => trackEvent("project_case_study_clicked", { project_id: proj.id, project_title: proj.title, category: proj.category })}
-                        className="px-4 py-2 rounded-xl bg-blue-600/10 hover:bg-blue-600 text-blue-600 hover:text-white dark:text-blue-400 dark:hover:text-white font-bold text-xs transition-all flex items-center gap-1.5 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                        className="px-4 py-2 rounded-xl bg-pine-600/10 hover:bg-pine-600 text-pine-600 hover:text-white dark:text-pine-400 dark:hover:text-white font-bold text-xs transition-all flex items-center gap-1.5 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine-500"
                       >
                         <span>Case Study</span>
                         <FaArrowRight className="text-[10px]" aria-hidden="true" />
@@ -469,7 +469,7 @@ const Project = () => {
                         {proj.isPrivate ? (
                           <span
                             title="Private Enterprise Repository (Innotrat Labs)"
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-gray-400 text-xs font-semibold border border-slate-200 dark:border-white/5"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-paper-100 dark:bg-white/5 text-paper-500 dark:text-paper-400 text-xs font-semibold border border-paper-200 dark:border-white/5"
                           >
                             <FaLock className="text-[10px]" aria-hidden="true" />
                             <span>Private Code</span>
@@ -481,7 +481,7 @@ const Project = () => {
                             rel="noopener noreferrer"
                             onClick={() => trackEvent("project_github_clicked", { project_id: proj.id, project_title: proj.title, source: "project_card" })}
                             aria-label={`View ${proj.title} source code on GitHub`}
-                            className="p-2 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                            className="p-2 rounded-xl bg-paper-100 dark:bg-white/5 text-paper-700 dark:text-paper-300 hover:text-paper-900 dark:hover:text-white hover:bg-paper-200 dark:hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine-500"
                             title="View Source on GitHub"
                           >
                             <FaGithub className="text-base" aria-hidden="true" />
@@ -494,7 +494,7 @@ const Project = () => {
                           rel="noopener noreferrer"
                           onClick={() => trackEvent("project_live_demo_clicked", { project_id: proj.id, project_title: proj.title, source: "project_card_button" })}
                           aria-label={`View live demo of ${proj.title}`}
-                          className="px-3.5 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-bold text-xs hover:scale-105 transition-transform flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                          className="px-3.5 py-2 rounded-xl bg-paper-900 text-white dark:bg-white dark:text-paper-900 font-bold text-xs hover:scale-105 transition-transform flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine-500"
                         >
                           <span>Live</span>
                           <span className="text-[10px]" aria-hidden="true">→</span>
@@ -517,7 +517,7 @@ const Project = () => {
                 setActiveCategory("All Projects (12)");
                 trackEvent("project_view_all_clicked", { total_projects: allProjects.length });
               }}
-              className="px-8 py-3.5 rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 font-bold text-sm shadow-lg hover:scale-105 transition-all duration-300 flex items-center gap-2"
+              className="px-8 py-3.5 rounded-full bg-paper-900 text-white dark:bg-white dark:text-paper-900 hover:bg-paper-800 dark:hover:bg-paper-100 font-bold text-sm shadow-lg hover:scale-105 transition-all duration-300 flex items-center gap-2"
             >
               <span>View All  Projects</span>
               <span>↓</span>

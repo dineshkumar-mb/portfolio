@@ -419,14 +419,14 @@ const GithubSnakeCalendar = ({ username = "dineshkumar-mb", isDark = true, refre
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
           </span>
-          <span className="text-xs font-semibold tracking-wide uppercase text-slate-700 dark:text-gray-300 flex items-center gap-1.5">
+          <span className="text-xs font-semibold tracking-wide uppercase text-paper-700 dark:text-paper-300 flex items-center gap-1.5">
             {mode === "auto" ? (
               <>
-                <FaRobot className="text-blue-500" /> Autonomous Snake Active
+                <FaRobot className="text-pine-500" /> Autonomous Snake Active
               </>
             ) : (
               <>
-                <FaGamepad className="text-purple-500" /> Player Mode Active (Arrow Keys / WASD)
+                <FaGamepad className="text-clay-500" /> Player Mode Active (Arrow Keys / WASD)
               </>
             )}
           </span>
@@ -439,7 +439,7 @@ const GithubSnakeCalendar = ({ username = "dineshkumar-mb", isDark = true, refre
           </div>
 
           {/* Mode Switcher */}
-          <div className="flex items-center bg-slate-200/80 dark:bg-white/10 rounded-full p-0.5 border border-slate-300 dark:border-white/10">
+          <div className="flex items-center bg-paper-200/80 dark:bg-white/10 rounded-full p-0.5 border border-paper-300 dark:border-white/10">
             <button
               onClick={() => {
                 setMode("auto");
@@ -447,8 +447,8 @@ const GithubSnakeCalendar = ({ username = "dineshkumar-mb", isDark = true, refre
               }}
               className={`px-3 py-1 rounded-full text-xs font-medium transition-all flex items-center gap-1 ${
                 mode === "auto"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white"
+                  ? "bg-pine-600 text-white shadow-sm"
+                  : "text-paper-600 dark:text-paper-400 hover:text-paper-900 dark:hover:text-white"
               }`}
             >
               <FaRobot size={11} /> Auto AI
@@ -460,8 +460,8 @@ const GithubSnakeCalendar = ({ username = "dineshkumar-mb", isDark = true, refre
               }}
               className={`px-3 py-1 rounded-full text-xs font-medium transition-all flex items-center gap-1 ${
                 mode === "play"
-                  ? "bg-purple-600 text-white shadow-sm"
-                  : "text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white"
+                  ? "bg-clay-600 text-white shadow-sm"
+                  : "text-paper-600 dark:text-paper-400 hover:text-paper-900 dark:hover:text-white"
               }`}
             >
               <FaGamepad size={11} /> Play
@@ -471,17 +471,17 @@ const GithubSnakeCalendar = ({ username = "dineshkumar-mb", isDark = true, refre
           {/* Speed Toggle */}
           <button
             onClick={() => setSpeed((s) => (s === 110 ? 60 : 110))}
-            className="p-1.5 px-2 rounded-lg bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-gray-300 hover:bg-slate-300 dark:hover:bg-white/20 transition-all text-xs font-semibold flex items-center gap-1"
+            className="p-1.5 px-2 rounded-lg bg-paper-200/80 dark:bg-white/10 text-paper-700 dark:text-paper-300 hover:bg-paper-300 dark:hover:bg-white/20 transition-all text-xs font-semibold flex items-center gap-1"
             title="Toggle Speed"
           >
-            <FaBolt className={speed === 60 ? "text-amber-400" : "text-slate-500"} size={11} />
+            <FaBolt className={speed === 60 ? "text-amber-400" : "text-paper-500"} size={11} />
             {speed === 60 ? "2x" : "1x"}
           </button>
 
           {/* Pause / Play */}
           <button
             onClick={() => setIsPaused((p) => !p)}
-            className="p-1.5 rounded-lg bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-gray-300 hover:bg-slate-300 dark:hover:bg-white/20 transition-all text-xs"
+            className="p-1.5 rounded-lg bg-paper-200/80 dark:bg-white/10 text-paper-700 dark:text-paper-300 hover:bg-paper-300 dark:hover:bg-white/20 transition-all text-xs"
             title={isPaused ? "Resume" : "Pause"}
           >
             {isPaused ? <FaPlay size={11} /> : <FaPause size={11} />}
@@ -490,7 +490,7 @@ const GithubSnakeCalendar = ({ username = "dineshkumar-mb", isDark = true, refre
           {/* Respawn */}
           <button
             onClick={handleRespawn}
-            className="p-1.5 rounded-lg bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-gray-300 hover:bg-slate-300 dark:hover:bg-white/20 transition-all text-xs"
+            className="p-1.5 rounded-lg bg-paper-200/80 dark:bg-white/10 text-paper-700 dark:text-paper-300 hover:bg-paper-300 dark:hover:bg-white/20 transition-all text-xs"
             title="Respawn Commits"
           >
             <FaRedo size={11} />
@@ -668,7 +668,7 @@ const GithubSnakeCalendar = ({ username = "dineshkumar-mb", isDark = true, refre
         {/* Hover Tooltip */}
         {tooltip && (
           <div
-            className="absolute z-30 pointer-events-none px-2.5 py-1 text-xs rounded-md bg-slate-900 text-white shadow-lg border border-white/10"
+            className="absolute z-30 pointer-events-none px-2.5 py-1 text-xs rounded-md bg-paper-900 text-white shadow-lg border border-white/10"
             style={{
               left: `${tooltip.x}px`,
               top: `${tooltip.y - 32}px`,
@@ -681,9 +681,9 @@ const GithubSnakeCalendar = ({ username = "dineshkumar-mb", isDark = true, refre
 
         {/* Game Over Overlay (for Play mode) */}
         {gameOver && (
-          <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center gap-3 z-20">
+          <div className="absolute inset-0 bg-paper-950/70 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center gap-3 z-20">
             <h4 className="text-xl font-extrabold text-white">💥 Game Over!</h4>
-            <p className="text-xs text-gray-300">
+            <p className="text-xs text-paper-300">
               You ate <span className="text-emerald-400 font-bold">{eatenCount}</span> commits!
             </p>
             <div className="flex gap-2">
@@ -696,7 +696,7 @@ const GithubSnakeCalendar = ({ username = "dineshkumar-mb", isDark = true, refre
                     { x: 10, y: 3 },
                   ]);
                 }}
-                className="px-4 py-1.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shadow-md transition-all"
+                className="px-4 py-1.5 rounded-full bg-clay-600 hover:bg-clay-500 text-white text-xs font-bold shadow-md transition-all"
               >
                 Try Again
               </button>
@@ -705,7 +705,7 @@ const GithubSnakeCalendar = ({ username = "dineshkumar-mb", isDark = true, refre
                   setMode("auto");
                   setGameOver(false);
                 }}
-                className="px-4 py-1.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md transition-all"
+                className="px-4 py-1.5 rounded-full bg-pine-600 hover:bg-pine-500 text-white text-xs font-bold shadow-md transition-all"
               >
                 Switch to AI Bot
               </button>
@@ -721,7 +721,7 @@ const GithubSnakeCalendar = ({ username = "dineshkumar-mb", isDark = true, refre
             onClick={() => {
               if (directionRef.current.dy === 0) nextDirectionRef.current = { dx: 0, dy: -1 };
             }}
-            className="w-10 h-10 rounded-xl bg-slate-800 text-white font-bold flex items-center justify-center active:bg-purple-600 shadow"
+            className="w-10 h-10 rounded-xl bg-paper-800 text-white font-bold flex items-center justify-center active:bg-clay-600 shadow"
           >
             ▲
           </button>
@@ -730,7 +730,7 @@ const GithubSnakeCalendar = ({ username = "dineshkumar-mb", isDark = true, refre
               onClick={() => {
                 if (directionRef.current.dx === 0) nextDirectionRef.current = { dx: -1, dy: 0 };
               }}
-              className="w-10 h-10 rounded-xl bg-slate-800 text-white font-bold flex items-center justify-center active:bg-purple-600 shadow"
+              className="w-10 h-10 rounded-xl bg-paper-800 text-white font-bold flex items-center justify-center active:bg-clay-600 shadow"
             >
               ◀
             </button>
@@ -738,7 +738,7 @@ const GithubSnakeCalendar = ({ username = "dineshkumar-mb", isDark = true, refre
               onClick={() => {
                 if (directionRef.current.dy === 0) nextDirectionRef.current = { dx: 0, dy: 1 };
               }}
-              className="w-10 h-10 rounded-xl bg-slate-800 text-white font-bold flex items-center justify-center active:bg-purple-600 shadow"
+              className="w-10 h-10 rounded-xl bg-paper-800 text-white font-bold flex items-center justify-center active:bg-clay-600 shadow"
             >
               ▼
             </button>
@@ -746,7 +746,7 @@ const GithubSnakeCalendar = ({ username = "dineshkumar-mb", isDark = true, refre
               onClick={() => {
                 if (directionRef.current.dx === 0) nextDirectionRef.current = { dx: 1, dy: 0 };
               }}
-              className="w-10 h-10 rounded-xl bg-slate-800 text-white font-bold flex items-center justify-center active:bg-purple-600 shadow"
+              className="w-10 h-10 rounded-xl bg-paper-800 text-white font-bold flex items-center justify-center active:bg-clay-600 shadow"
             >
               ▶
             </button>
@@ -755,7 +755,7 @@ const GithubSnakeCalendar = ({ username = "dineshkumar-mb", isDark = true, refre
       )}
 
       {/* Bottom Summary & Legend */}
-      <div className="w-full flex flex-wrap items-center justify-between gap-4 mt-4 pt-3 border-t border-slate-200/60 dark:border-white/5 text-xs text-slate-600 dark:text-gray-400 font-medium px-2">
+      <div className="w-full flex flex-wrap items-center justify-between gap-4 mt-4 pt-3 border-t border-paper-200/60 dark:border-white/5 text-xs text-paper-600 dark:text-paper-400 font-medium px-2">
         <div>
           <span>{totalContributions} contributions in the last year</span>
         </div>
@@ -766,7 +766,7 @@ const GithubSnakeCalendar = ({ username = "dineshkumar-mb", isDark = true, refre
           {colors.levels.map((lvlColor, idx) => (
             <span
               key={`legend-${idx}`}
-              className="w-3 h-3 rounded-sm border border-slate-300 dark:border-white/10"
+              className="w-3 h-3 rounded-sm border border-paper-300 dark:border-white/10"
               style={{ backgroundColor: lvlColor }}
             />
           ))}
