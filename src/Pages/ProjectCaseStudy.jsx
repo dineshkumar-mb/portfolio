@@ -301,6 +301,262 @@ const caseStudies = {
     future: "Integrate directly into GitHub Actions for automated pull request reviews.",
     github: "https://github.com/dineshkumar-mb/code-ReviewFrontend",
     live: "https://codereviewer2.netlify.app/"
+  },
+  "streamify": {
+    title: "Streamify — Real-Time Video & Voice Collaboration Platform",
+    articleSlug: "streamify-realtime-architecture",
+    isProfessional: false,
+    isPrivate: false,
+    overview: "A full-stack MERN real-time video, voice, and encrypted messaging platform engineered with WebRTC peer-to-peer media mesh and Socket.IO room signaling.",
+    problem: "Building multi-participant video and voice calls in the browser often suffers from high media relay latency, stale room participant state on abrupt disconnects, and uncoordinated chat synchronization.",
+    solution: "Engineered a WebRTC peer-to-peer mesh architecture backed by a Socket.IO signaling server with STUN/TURN traversal, dynamic room state cleanup, and real-time chat channels.",
+    impact: "Peer-to-Peer Mesh • Sub-100ms Media Latency",
+    architectureImg: "/streamify.png",
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "WebRTC", "Socket.IO", "Tailwind CSS"],
+    nodes: [
+      { id: '1', type: 'custom', position: { x: 250, y: 0 }, data: { label: 'React Video Grid', subtext: 'MediaStream + Peer UI', icon: <FaReact /> } },
+      { id: '2', type: 'custom', position: { x: 100, y: 150 }, data: { label: 'WebRTC Peer Mesh', subtext: 'SDP Offer/Answer & ICE', icon: <FaRobot /> } },
+      { id: '3', type: 'custom', position: { x: 400, y: 150 }, data: { label: 'Socket.IO Signaling', subtext: 'Room State & Presence', icon: <FaNodeJs /> } },
+      { id: '4', type: 'custom', position: { x: 250, y: 300 }, data: { label: 'MongoDB Atlas', subtext: 'Users, Rooms & Chat Logs', icon: <SiMongodb /> } },
+    ],
+    edges: [
+      { id: 'e1-2', source: '1', target: '2', animated: true, style: { stroke: '#38bdf8' }, label: 'P2P Media' },
+      { id: 'e1-3', source: '1', target: '3', animated: true, style: { stroke: '#10b981' }, label: 'Signaling' },
+      { id: 'e3-4', source: '3', target: '4', animated: true, style: { stroke: '#818cf8' }, label: 'Persist' },
+    ],
+    engineeringDecisions: [
+      { decision: "Why WebRTC Peer Mesh + Socket.IO?", reason: "Direct peer-to-peer media streams keep audio/video latency under 100ms for small rooms while Socket.IO handles reliable room join/leave events and ICE candidate exchange." },
+      { decision: "Why Explicit Media Stream Track Cleanup?", reason: "Calling stream.getTracks().forEach(t => t.stop()) on unmount prevents dangling camera/microphone locks and browser memory leaks." }
+    ],
+    myContribution: "Engineered WebRTC mesh signaling with STUN/TURN fallback, handled dynamic participant room state in Socket.IO, and built the responsive video grid layout.",
+    implementation: [
+      "Implemented SDP offer/answer negotiation and ICE candidate trickling across peers via Socket.IO room namespaces.",
+      "Built responsive multi-participant video tiles with mute/unmute audio, camera toggle, and screen-sharing controls.",
+      "Added JWT-protected room access and MongoDB persistence for user profiles and persistent room messaging."
+    ],
+    challenges: [
+      "Preventing ghost participants when a user closes the browser tab abruptly: Solved with Socket.IO disconnect listeners broadcasting peer cleanup events.",
+      "Handling NAT/firewall traversal across restricted networks via configurable STUN/TURN ICE servers."
+    ],
+    tradeoffs: [
+      "Peer-to-peer mesh vs SFU media server: Mesh avoids costly media server infrastructure for small-to-medium rooms while trading off upstream bandwidth on large calls."
+    ],
+    results: "Delivered low-latency browser-based video calling and synchronized messaging with zero external plugins required.",
+    future: "Add selective forwarding unit (SFU) support for 20+ participant rooms and call recording.",
+    github: "https://github.com/dineshkumar-mb/Streamify-frontend",
+    live: "https://streamify-inky-one.vercel.app/login"
+  },
+  "ai-mock-interview": {
+    title: "AI Mock Interview App — Interactive Voice Interview Practice Platform",
+    articleSlug: "ai-mock-interview-app",
+    isProfessional: false,
+    isPrivate: false,
+    overview: "A voice-driven AI interview simulator that generates tailored role-specific questions, transcribes spoken answers via the Web Speech API, and evaluates technical depth, clarity, and articulation with Google Gemini.",
+    problem: "Job seekers struggle to get realistic, role-specific interview practice with structured, objective feedback outside of expensive human coaching.",
+    solution: "Combined browser-native Web Speech API transcription with structured Gemini AI evaluation prompts and Clerk authentication to deliver instant question-by-question scoring and feedback.",
+    impact: "Real-Time Web Speech API • Objective Scoring Criteria",
+    architectureImg: "/ai_mock_interview.png",
+    tech: ["React.js", "Express.js", "Tailwind CSS", "Google Gemini API", "Clerk", "Web Speech API"],
+    nodes: [
+      { id: '1', type: 'custom', position: { x: 250, y: 0 }, data: { label: 'Interview Client UI', subtext: 'React + Clerk Auth', icon: <FaReact /> } },
+      { id: '2', type: 'custom', position: { x: 100, y: 150 }, data: { label: 'Web Speech API', subtext: 'Live Voice Transcription', icon: <FaRobot /> } },
+      { id: '3', type: 'custom', position: { x: 400, y: 150 }, data: { label: 'Express API Proxy', subtext: 'Prompt & Session Handler', icon: <FaNodeJs /> } },
+      { id: '4', type: 'custom', position: { x: 250, y: 300 }, data: { label: 'Gemini AI Evaluator', subtext: 'Structured Score & Feedback', icon: <SiGoogle /> } },
+    ],
+    edges: [
+      { id: 'e1-2', source: '1', target: '2', animated: true, style: { stroke: '#38bdf8' }, label: 'Voice Input' },
+      { id: 'e2-3', source: '2', target: '3', animated: true, style: { stroke: '#10b981' }, label: 'Transcript' },
+      { id: 'e3-4', source: '3', target: '4', animated: true, style: { stroke: '#f59e0b' }, label: 'Evaluate' },
+    ],
+    engineeringDecisions: [
+      { decision: "Why Browser Web Speech API?", reason: "Provides zero-cost, real-time speech-to-text transcription directly in the browser without uploading large audio blobs on every answer." },
+      { decision: "Why Structured Evaluation Prompts?", reason: "Enforced JSON-structured scoring rubrics (technical accuracy, communication clarity, suggested ideal answer) so feedback is consistent and trackable." }
+    ],
+    myContribution: "Integrated browser Web Speech API for voice transcription, implemented Clerk authentication, and engineered Gemini evaluation prompts.",
+    implementation: [
+      "Built role, experience-level, and tech-stack configuration flows generating tailored multi-question interview sessions.",
+      "Integrated live microphone capture with continuous speech-to-text transcript editing before submission.",
+      "Designed review dashboards displaying per-question ratings, strengths, improvement areas, and model answers."
+    ],
+    challenges: [
+      "Handling silence pauses and browser SpeechRecognition auto-stop behavior: Added automatic recognition restart and manual edit fallback."
+    ],
+    tradeoffs: [
+      "Client-side Web Speech API vs cloud Whisper transcription: Zero server audio processing cost with fast feedback, with manual text editing fallback for unsupported browsers."
+    ],
+    results: "Enabled candidates to run realistic timed voice mock interviews and review structured performance analytics immediately after each session.",
+    future: "Add follow-up adaptive probing questions and video posture/eye-contact cues.",
+    github: "https://github.com/dineshkumar-mb/ai-mock-interview-app-F",
+    live: "https://ai-mock-interview-app-f.vercel.app/"
+  },
+  "hrms-application": {
+    title: "Face Recognition HRMS — Biometric Face ID, 2FA & Workforce Portal",
+    articleSlug: "face-recognition-hrms-architecture",
+    isProfessional: false,
+    isPrivate: false,
+    overview: "A full-stack Human Resource Management System built with React 19, Vite, Tailwind CSS 4, Zustand, and Express 5 + MongoDB. Features 4-tier RBAC (admin, hr, manager, employee), biometric Face ID login via face-api.js, TOTP Two-Factor Authentication, geolocation attendance, automated 20-day Earned Leave crediting, Org Chart directory, document vault, self-assessments, and PDF payroll processing.",
+    problem: "Organizations often stitch together separate tools for biometric login/attendance, leave approvals, payroll slips, and employee records—leading to inconsistent RBAC permissions, manual Earned Leave tracking errors, and security risks from storing raw biometric images.",
+    solution: "Engineered a unified MERN portal where face-api.js extracts mathematical 128-dimensional facial descriptors locally in the browser and sends only the descriptor vector to Express for Euclidean distance verification (< 0.6 threshold), paired with otplib TOTP 2FA, JWT + HTTP-only refresh token cookies, geolocation attendance punches, and automated payroll/leave workflows.",
+    impact: "Face ID + TOTP 2FA • 4-Tier RBAC • Auto-EL & PDF Payroll",
+    architectureImg: "/HRMS-App.png",
+    tech: ["React 19", "Zustand", "TanStack Query", "Tailwind CSS 4", "face-api.js", "Express 5", "MongoDB", "Mongoose", "otplib 2FA", "Recharts", "jsPDF"],
+    nodes: [
+      { id: '1', type: 'custom', position: { x: 250, y: 0 }, data: { label: 'React 19 + Zustand UI', subtext: 'Role Dashboards & Webcam', icon: <FaReact /> } },
+      { id: '2', type: 'custom', position: { x: 75, y: 150 }, data: { label: 'face-api.js (Client)', subtext: 'SSD MobileNet + 68-Pt Landmarks', icon: <FaRobot /> } },
+      { id: '3', type: 'custom', position: { x: 425, y: 150 }, data: { label: 'Express 5 REST API', subtext: 'JWT, TOTP 2FA & Euclidean Match', icon: <FaNodeJs /> } },
+      { id: '4', type: 'custom', position: { x: 250, y: 300 }, data: { label: 'MongoDB + Mongoose', subtext: 'Users, Employees, Payroll & EL', icon: <SiMongodb /> } },
+    ],
+    edges: [
+      { id: 'e1-2', source: '1', target: '2', animated: true, style: { stroke: '#38bdf8' }, label: 'Webcam Feed' },
+      { id: 'e2-3', source: '2', target: '3', animated: true, style: { stroke: '#10b981' }, label: '128-D Descriptor' },
+      { id: 'e1-3', source: '1', target: '3', animated: true, style: { stroke: '#f59e0b' }, label: 'Axios + JWT / 2FA' },
+      { id: 'e3-4', source: '3', target: '4', animated: true, style: { stroke: '#818cf8' }, label: 'Persist & Credit EL' },
+    ],
+    engineeringDecisions: [
+      { decision: "Why Client-Side Descriptor Extraction + Server Euclidean Match?", reason: "Running ssdMobilenetv1, faceLandmark68Net, and faceRecognitionNet in the browser converts webcam frames into a 128-float descriptor locally—never transmitting or storing raw facial photos while verifying Euclidean distance (< 0.6) securely on the Express server." },
+      { decision: "Why TOTP 2FA (otplib + QRCode) + HTTP-Only Refresh Cookies?", reason: "Sensitive HR payroll and employee document vaults require defense-in-depth: password/biometric auth is backed by authenticator-app TOTP codes, short-lived JWTs, HTTP-only SameSite=strict refresh cookies, Helmet headers, and express-rate-limit." },
+      { decision: "Why Separate User Identity & Employee Domain Models?", reason: "Separating User (credentials, role, faceDescriptor, twoFactorSecret, refreshToken) from Employee (department, designation, leaveBalances, earnedLeaveProgress) via a 1:1 link keeps authentication isolated from HR business workflows." }
+    ],
+    myContribution: "Architected the full-stack HRMS monorepo (client/ & server/): built FaceEnrollment and FaceLogin with face-api.js, implemented TOTP 2FA QR enrollment/validation, engineered the 20-day Earned Leave streak automation, and delivered payroll PDF/print payslips, Org Chart, document vault, and Recharts analytics.",
+    implementation: [
+      "Built FaceEnrollment and FaceLogin components loading SSD MobileNet v1, 68-point landmarks, and FaceRecognitionNet weights from /models over react-webcam, paired with server-side Euclidean distance matching (minDistance = 0.6).",
+      "Implemented TOTP Two-Factor Authentication with QR code generation (otplib + qrcode), secret verification, and password strength validation alongside JWT + HTTP-only refresh token rotation.",
+      "Engineered geolocation-verified attendance clock-in/out, 2-hour permission requests, regularization queues, and automatic Earned Leave (EL) crediting (+1 EL and notification every 20 consecutive working days without approved leave).",
+      "Built Personnel Directory with clickable Org Chart hierarchy, Multer-backed Employee Document Vault, quarterly Self-Assessments, Holiday Manager, Recharts analytics dashboards, and Admin/HR Payroll processing with jsPDF + html2canvas export."
+    ],
+    challenges: [
+      "Avoiding heavy server video processing and privacy risks with biometric photos: Solved by extracting 128-D mathematical descriptors in-browser and storing only numerical vectors on the User model.",
+      "Preventing duplicate daily Earned Leave credits on multiple check-ins: Tracked lastProcessedDate in UTC alongside approved Leave date-overlap queries inside attendanceController."
+    ],
+    tradeoffs: [
+      "Client-side face-api.js inference vs Python microservice: Eliminates separate ML server hosting and GPU overhead while requiring an initial /models weight download on the client.",
+      "Zustand + TanStack Query vs Redux boilerplate: Enabled fast global auth/UI stores (useAuthStore, useUIStore) with clean server-state caching and Axios JWT interceptors."
+    ],
+    results: "Delivered a complete production-ready 4-role HRMS portal unifying biometric Face ID login, TOTP 2FA, automated Earned Leave tracking, payroll generation, and live workforce analytics.",
+    future: "Add liveness blink detection during Face ID login and vector-indexed approximate nearest-neighbor lookup for multi-thousand-employee directories.",
+    github: "https://github.com/dineshkumar-mb/HRMS",
+    live: "https://hrms-ecru-three.vercel.app/"
+  },
+  "food-ordering-app": {
+    title: "Food Delivery SaaS — Full-Stack Ordering & Payment Platform",
+    isProfessional: false,
+    isPrivate: false,
+    overview: "A full-stack MERN food ordering and delivery platform featuring dynamic menu filtering, persistent cart state management, Stripe online checkout, and real-time order status tracking.",
+    problem: "Local restaurants and cloud kitchens need a clean, self-hosted ordering experience with secure online payments and centralized order fulfillment without heavy third-party aggregator commissions.",
+    solution: "Engineered a responsive React customer storefront, an admin menu/order dashboard, an Express REST API, and Stripe Checkout payment verification backed by MongoDB.",
+    impact: "Stripe Checkout • Cart State Management",
+    architectureImg: "/food-ordering-app.png",
+    tech: ["React", "Node.js", "Express", "MongoDB", "Stripe", "Tailwind CSS"],
+    nodes: [
+      { id: '1', type: 'custom', position: { x: 250, y: 0 }, data: { label: 'Storefront & Cart', subtext: 'React + Context API', icon: <FaReact /> } },
+      { id: '2', type: 'custom', position: { x: 250, y: 150 }, data: { label: 'Express Order API', subtext: 'JWT Auth & Order State', icon: <FaNodeJs /> } },
+      { id: '3', type: 'custom', position: { x: 100, y: 300 }, data: { label: 'Stripe Checkout', subtext: 'Payment Verification', icon: <FaStripe /> } },
+      { id: '4', type: 'custom', position: { x: 400, y: 300 }, data: { label: 'MongoDB Store', subtext: 'Menus, Users & Orders', icon: <SiMongodb /> } },
+    ],
+    edges: [
+      { id: 'e1-2', source: '1', target: '2', animated: true, style: { stroke: '#38bdf8' }, label: 'Place Order' },
+      { id: 'e2-3', source: '2', target: '3', animated: true, style: { stroke: '#10b981' }, label: 'Checkout Session' },
+      { id: 'e2-4', source: '2', target: '4', animated: true, style: { stroke: '#818cf8' }, label: 'Persist' },
+    ],
+    engineeringDecisions: [
+      { decision: "Why Stripe Checkout Sessions?", reason: "Offloads PCI compliance and card handling to Stripe's hosted checkout while verifying payment status server-side before confirming orders." },
+      { decision: "Why Server-Side Price Calculation?", reason: "Order totals are recomputed from authoritative database item prices on the Express backend to prevent client-side cart tampering." }
+    ],
+    myContribution: "Engineered cart Context API state management, integrated Stripe API checkout sessions, and built order tracking workflows.",
+    implementation: [
+      "Built category-based menu browsing, quantity controls, and cart persistence synchronized with authenticated user profiles.",
+      "Integrated Stripe Checkout sessions with success/cancel verification callbacks updating order payment state in MongoDB.",
+      "Created order history and admin fulfillment status updates (Preparing → Out for Delivery → Delivered)."
+    ],
+    challenges: [
+      "Preventing unconfirmed orders from cluttering fulfillment queues if a user cancels at Stripe Checkout: Handled via server verification and cleanup on failed payment callbacks."
+    ],
+    tradeoffs: [
+      "Hosted Stripe Checkout vs embedded Elements: Faster, battle-tested mobile UX and zero PCI surface area."
+    ],
+    results: "Delivered a complete end-to-end e-commerce ordering flow from menu discovery through verified Stripe checkout and fulfillment tracking.",
+    future: "Add delivery partner live location tracking via WebSockets and promo-code engine.",
+    github: "https://github.com/dineshkumar-mb/food-del-frontend",
+    live: "https://food-del-frontend-bqm2.vercel.app"
+  },
+  "zoomcar-clone": {
+    title: "Car Rental Platform — Vehicle Booking & Inventory System",
+    isProfessional: false,
+    isPrivate: false,
+    overview: "A full-stack MERN vehicle rental marketplace featuring date-range availability validation, booking collision prevention, role-based customer and admin dashboards, and fleet inventory management.",
+    problem: "Manual vehicle rental bookings frequently suffer from double-booked time windows, inconsistent fleet status tracking, and lack of separation between customer bookings and admin fleet control.",
+    solution: "Built an availability engine that checks overlapping booking intervals in MongoDB before confirming reservations, paired with RBAC dashboards for fleet administrators and renters.",
+    impact: "Role-Based Functionalities • Conflict-Free Date Scheduling",
+    architectureImg: "/zoomcar.png",
+    tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
+    nodes: [
+      { id: '1', type: 'custom', position: { x: 250, y: 0 }, data: { label: 'Rental Marketplace UI', subtext: 'React + Date Filtering', icon: <FaReact /> } },
+      { id: '2', type: 'custom', position: { x: 250, y: 150 }, data: { label: 'Availability Engine', subtext: 'Express + Overlap Guard', icon: <FaNodeJs /> } },
+      { id: '3', type: 'custom', position: { x: 250, y: 300 }, data: { label: 'MongoDB Fleet Store', subtext: 'Vehicles & Bookings', icon: <SiMongodb /> } },
+    ],
+    edges: [
+      { id: 'e1-2', source: '1', target: '2', animated: true, style: { stroke: '#38bdf8' }, label: 'Search & Book' },
+      { id: 'e2-3', source: '2', target: '3', animated: true, style: { stroke: '#10b981' }, label: 'Interval Query' },
+    ],
+    engineeringDecisions: [
+      { decision: "Why Interval Overlap Queries?", reason: "Checking bookedFrom <= requestedTo AND bookedTo >= requestedFrom on the server guarantees conflict-free reservations even under concurrent requests." },
+      { decision: "Why Role-Based Dashboards?", reason: "Keeps fleet creation, pricing updates, and booking moderation restricted to admin accounts while giving renters a focused search-and-book flow." }
+    ],
+    myContribution: "Developed booking collision avoidance algorithms, RBAC for customers vs administrators, and vehicle catalog management.",
+    implementation: [
+      "Implemented multi-filter vehicle search by category, fuel type, seating capacity, and available pickup/return timestamps.",
+      "Built atomic server-side booking validation calculating total rental duration and pricing securely on the backend.",
+      "Developed admin CRUD workflows for adding vehicles, managing maintenance availability, and reviewing customer bookings."
+    ],
+    challenges: [
+      "Handling timezone and boundary edge cases on pickup/drop-off date comparisons: Normalized timestamps to UTC ISO intervals prior to overlap checks."
+    ],
+    tradeoffs: [
+      "Server-enforced overlap checks vs optimistic client filtering: Client filtering improves UX speed while server validation acts as the source of truth."
+    ],
+    results: "Eliminated double-booking conflicts across test scenarios and streamlined end-to-end vehicle discovery and reservation.",
+    future: "Integrate driver license OCR verification and automated security deposit refunds.",
+    github: "https://github.com/dineshkumar-mb/Capstonezoomcar-Frnd",
+    live: "https://capstonezoomcarclone-frnd.vercel.app/"
+  },
+  "gemini-clone": {
+    title: "Gemini 2.0 Assistant Clone — Conversational AI Web Interface",
+    isProfessional: false,
+    isPrivate: false,
+    overview: "A responsive conversational AI assistant web application replicating Google Gemini's clean interface with multi-turn prompt history, formatted Markdown & code rendering, and smooth response streaming.",
+    problem: "Raw LLM API responses feel flat and hard to scan without structured Markdown formatting, syntax-highlighted code snippets, and persistent prompt history navigation.",
+    solution: "Built a React conversational workspace integrating the Google Generative AI SDK with progressive token/word rendering, prompt history sidebar, and formatted response blocks.",
+    impact: "Streaming Markdown Rendering • Conversation State",
+    architectureImg: "/Gemini-2.0.png",
+    tech: ["React.js", "Tailwind CSS", "Google Gemini API", "JavaScript (ES6+)"],
+    nodes: [
+      { id: '1', type: 'custom', position: { x: 250, y: 0 }, data: { label: 'Chat Workspace UI', subtext: 'React + Prompt History', icon: <FaReact /> } },
+      { id: '2', type: 'custom', position: { x: 250, y: 150 }, data: { label: 'Markdown & Code Parser', subtext: 'Structured Response View', icon: <FaCheckCircle /> } },
+      { id: '3', type: 'custom', position: { x: 250, y: 300 }, data: { label: 'Google Gemini SDK', subtext: 'Generative Model Inference', icon: <SiGoogle /> } },
+    ],
+    edges: [
+      { id: 'e1-3', source: '1', target: '3', animated: true, style: { stroke: '#38bdf8' }, label: 'Prompt Context' },
+      { id: 'e3-2', source: '3', target: '2', animated: true, style: { stroke: '#10b981' }, label: 'Streamed Output' },
+    ],
+    engineeringDecisions: [
+      { decision: "Why Progressive Rendering + History Context?", reason: "Maintaining recent prompt history in React Context enables instant switching between previous queries alongside smooth progressive text display." }
+    ],
+    myContribution: "Integrated Google Generative AI SDK, implemented Markdown code block syntax styling, and managed conversation state.",
+    implementation: [
+      "Engineered responsive sidebar navigation for quick prompt history switching and new chat resets.",
+      "Built starter prompt cards, loading skeleton states, and formatted response rendering for bold headings, lists, and code blocks.",
+      "Handled API error states and empty-input guards cleanly inside the chat composer."
+    ],
+    challenges: [
+      "Preventing layout flicker during progressive response rendering by isolating message stream updates from static sidebar state."
+    ],
+    tradeoffs: [
+      "Lightweight client SDK integration for rapid prototyping vs full backend proxy for multi-user production rate limiting."
+    ],
+    results: "Delivered a fast, clean Gemini-inspired conversational interface with multi-prompt recall and readable code formatting.",
+    future: "Route inference through a rate-limited Express proxy and add multimodal image upload prompts.",
+    github: "https://github.com/dineshkumar-mb/gemini-clone",
+    live: "https://gemini-clone-jet-eight.vercel.app/"
   }
 };
 

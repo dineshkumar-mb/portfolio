@@ -87,14 +87,14 @@ const Header = ({ theme, toggleTheme }) => {
           onClick={handleLogoClick}
           aria-label="Dinesh Kumar M B - Home"
         >
-          <span className="w-8 h-8 rounded-lg bg-gradient-to-tr from-pine-600 to-clay-600 flex items-center justify-center text-white text-sm font-black shadow-md">
+          <span className="w-8 h-8 rounded-lg bg-pine-700 flex items-center justify-center text-white text-sm font-black shadow-md">
             D
           </span>
           <span>Dinesh Kumar M B</span>
         </motion.button>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-6">
           <ul className="flex items-center gap-6">
             {["Home", "About", "Experience", "Blog", "Skills", "Projects", "Contact"].map((item) => (
               <li key={item}>
@@ -144,7 +144,7 @@ const Header = ({ theme, toggleTheme }) => {
         {/* Mobile Menu Button */}
         <button
           type="button"
-          className="md:hidden text-2xl cursor-pointer text-paper-800 dark:text-white relative z-50 p-1.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine-500"
+          className="lg:hidden text-2xl cursor-pointer text-paper-800 dark:text-white relative z-50 p-1.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine-500"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
@@ -154,7 +154,7 @@ const Header = ({ theme, toggleTheme }) => {
 
         {/* Mobile Menu */}
         <motion.div
-          className={`fixed top-0 right-0 h-full w-3/4 max-w-xs bg-white/95 dark:bg-[#191a16]/95 backdrop-blur-xl border-l border-paper-200 dark:border-white/10 shadow-2xl p-8 flex flex-col gap-5 transform ${menuOpen ? "translate-x-0" : "translate-x-full"} transition-transform duration-300 z-40`}
+          className={`fixed top-0 right-0 h-dvh overflow-y-auto lg:hidden w-3/4 max-w-xs bg-white/95 dark:bg-[#191a16]/95 backdrop-blur-xl border-l border-paper-200 dark:border-white/10 shadow-2xl p-8 flex flex-col gap-5 transform ${menuOpen ? "visible translate-x-0" : "invisible translate-x-full"} transition-transform duration-300 z-40`}
         >
           <div className="flex items-center justify-between pb-4 border-b border-paper-200 dark:border-white/10">
             <span className="font-extrabold text-base text-paper-800 dark:text-white">Navigation</span>

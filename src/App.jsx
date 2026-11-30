@@ -4,7 +4,6 @@ import { HelmetProvider } from "react-helmet-async";
 
 import Header from "./Components/Header.jsx";
 import Footer from "./Components/Footer.jsx";
-import SplashCursor from "./Components/SplashCursor.jsx";
 import ScrollToTop from "./Components/ScrollToTop.jsx";
 import { useRouteAnalytics, useSectionEngagement } from "./hooks/usePortfolioAnalytics.js";
 import { trackEvent, updateThemeSuperProperty } from "./services/analytics.js";
@@ -13,7 +12,6 @@ import { trackEvent, updateThemeSuperProperty } from "./services/analytics.js";
 const SEO = lazy(() => import("./Components/SEO.jsx"));
 const Home = lazy(() => import("./Components/Home.jsx"));
 const WhyHireMe = lazy(() => import("./Components/WhyHireMe.jsx"));
-const FeaturedProjects = lazy(() => import("./Components/FeaturedProjects.jsx"));
 const About = lazy(() => import("./Components/About.jsx"));
 const Expertise = lazy(() => import("./Components/Expertise.jsx"));
 const Skills = lazy(() => import("./Components/Skills.jsx"));
@@ -61,7 +59,6 @@ const MainLanding = () => {
   return (
     <>
       <Home />
-      <FeaturedProjects />
       <WhyHireMe />
       <About />
       <Experience />
@@ -78,15 +75,6 @@ const MainLanding = () => {
 
 const App = () => {
   const [theme, setTheme] = useState(localStorage.getItem("theme") || "dark");
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth <= 768);
-    handleResize(); // Initial check
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
   useEffect(() => {
     const root = document.documentElement;
     if (theme === "light") {
@@ -112,16 +100,7 @@ const App = () => {
     <HelmetProvider>
       <Router>
         <AnalyticsBridge />
-        <div className="bg-paper-50 dark:bg-[#191a16] text-paper-800 dark:text-white bg-grid-pattern relative min-h-screen overflow-x-hidden transition-colors duration-500">
-          {!isMobile && (
-            <SplashCursor 
-              DENSITY_DISSIPATION={15} 
-              VELOCITY_DISSIPATION={6} 
-              SPLAT_RADIUS={0.03} 
-              SPLAT_FORCE={1000} 
-              COLOR_UPDATE_SPEED={3}
-            />
-          )}
+        <div className="bg-paper-50 dark:bg-[#191a16] text-paper-800 dark:text-white relative min-h-screen overflow-x-hidden transition-colors duration-500">
           <Header theme={theme} toggleTheme={toggleTheme} />
           
           <Suspense fallback={<Loader />}>

@@ -672,6 +672,97 @@ With **Streamify**, I built a full-stack MERN video and voice communication app 
 2. **React Media Stream Lifecycle Cleanup**: Memory leaks occur if media tracks (\`stream.getTracks().forEach(t => t.stop())\`) are not explicitly stopped when unmounting video components.`
       }
     ]
+  },
+  {
+    slug: "face-recognition-hrms-architecture",
+    title: "Building a Privacy-First Biometric HRMS with face-api.js, TOTP 2FA & Automated Leave Workflows",
+    description: "Architecture breakdown of a React 19 + Express 5 HRMS Portal featuring in-browser 128-D face descriptor extraction, Euclidean distance matching, otplib TOTP 2FA, and 20-day Earned Leave automation.",
+    date: "2026-07-05",
+    category: "Full Stack",
+    tags: ["React 19", "Express 5", "MongoDB", "face-api.js", "Zustand", "TOTP 2FA"],
+    readTime: "8 min read",
+    featured: false,
+    projectSlug: "hrms-application",
+    projectTitle: "Face Recognition HRMS",
+    projectLink: "https://hrms-ecru-three.vercel.app/",
+    githubLink: "https://github.com/dineshkumar-mb/HRMS",
+    author: {
+      name: "Dinesh Kumar M B",
+      role: "Full-Stack MERN & AI Developer",
+      avatar: "https://dineshkumar-mb-devportfolio.vercel.app/profile.jpeg"
+    },
+    sections: [
+      {
+        id: "the-problem",
+        title: "Biometric Security Without Storing Raw Facial Photos",
+        content: `Enterprise HR portals handle sensitive employee documents, payroll slips, and attendance records. Storing raw webcam photos on a backend creates privacy liabilities and heavy server media processing overhead.
+
+In **HRMS Portal**, I engineered a split client-server biometric architecture using **React 19**, **face-api.js**, **Zustand**, and **Express 5 + MongoDB**. The client converts a live webcam frame into a 128-float mathematical descriptor locally—so raw facial images never leave the browser.`
+      },
+      {
+        id: "biometric-pipeline",
+        title: "Face ID Login & TOTP 2FA Flow",
+        content: `During enrollment and login, the React client loads \`ssdMobilenetv1\`, \`faceLandmark68Net\`, and \`faceRecognitionNet\` from \`/models\`, extracts the descriptor, and delegates Euclidean distance verification (\`< 0.6\`) and JWT/refresh-cookie issuance to Express. Traditional password logins also support **TOTP 2FA** via \`otplib\` and \`qrcode\`.
+
+\`\`\`text
+[ react-webcam ] ──► [ face-api.js (Client) ] ──► 128-D Descriptor Array
+                                                          │
+                                             POST /api/auth/face-login
+                                                          │
+                                                          ▼
+[ MongoDB User.faceDescriptor ] ◄── Euclidean Distance (< 0.6) ── [ Express authController ]
+                                                          │
+                                                          ▼
+                                     [ Access JWT + HTTP-Only Refresh Cookie ]
+\`\`\` `
+      },
+      {
+        id: "code-implementation",
+        title: "Server-Side Euclidean Distance Matching",
+        codeBlock: {
+          language: "javascript",
+          filename: "server/controllers/authController.js",
+          code: `const faceLogin = async (req, res, next) => {
+  const { descriptor } = req.body;
+  if (!descriptor || !Array.isArray(descriptor)) {
+    res.status(400);
+    return next(new Error("Invalid facial descriptor"));
+  }
+
+  const users = await User.find({ faceDescriptor: { $exists: true, $ne: null } });
+
+  let bestMatch = null;
+  let minDistance = 0.6; // face-api.js default threshold
+
+  for (const user of users) {
+    const distance = euclideanDistance(descriptor, user.faceDescriptor);
+    if (distance < minDistance) {
+      minDistance = distance;
+      bestMatch = user;
+    }
+  }
+
+  if (!bestMatch) {
+    res.status(401);
+    return next(new Error("Face not recognized"));
+  }
+
+  const accessToken = generateToken(bestMatch._id);
+  const refreshToken = generateRefreshToken(bestMatch._id);
+  bestMatch.refreshToken = refreshToken;
+  await bestMatch.save();
+
+  res.json({ success: true, _id: bestMatch._id, role: bestMatch.role, token: accessToken });
+};`
+        }
+      },
+      {
+        id: "earned-leave-automation",
+        title: "Automated 20-Day Earned Leave (EL) & Payroll Workflows",
+        content: `1. **Streak-Based Earned Leave Crediting**: Each geolocation-verified working-day check-in checks for approved leave overlaps in MongoDB. Completing **20 consecutive working days** without taking leave automatically credits \`+1\` Earned Leave and creates an in-app notification.
+2. **4-Tier RBAC & PDF Payroll**: Separates \`User\` identity from \`Employee\` HR records across \`admin\`, \`hr\`, \`manager\`, and \`employee\` roles—powering an interactive Org Chart, Multer Document Vault, Recharts analytics, and \`jsPDF\` + \`html2canvas\` payroll payslips.`
+      }
+    ]
   }
 ];
 
